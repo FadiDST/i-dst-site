@@ -3,159 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For manufacturers · i-DST Intelligent Distribution</title>
-<meta name="description" content="Manufacturers without a partner in the Middle East and North Africa: tell i-DST who you are.">
+<title>For machine builders · i-DST Intelligent Distribution</title>
+<meta name="description" content="The i-DST page for machine builders is being built. Coming soon.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/brand/favicon.svg">
 <link rel="stylesheet" href="/fonts/fonts.css">
+<!-- 29 Nov (Fadi): "building, coming soon" until the machine builders experience is built (Fri 4 Dec).
+     The previous page (registration form) is in git history: commit decdc3d, suppliers/index.html. -->
 <style>
-:root{--ink:#17282B;--muted:#5A6B6D;--navy:#12313C;--teal:#24617A;--soft:#EAF2F3;--line:#D5E0E2;--bg:#F4F6F5;--warm:#E9925A;--green:#2E8B62;--err:#B23A2E;--f:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--fa:"IBM Plex Sans Arabic",Figtree,system-ui,sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f)}
+:root{--navy:#12313C;--deep:#0B1F26;--teal:#24617A;--sky:#8FC5D8;--mist:#B9CDD2;--warm:#E9925A;--f:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--fa:"IBM Plex Sans Arabic",Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(1200px 700px at 75% 35%,#1C4757 0%,var(--navy) 45%,var(--deep) 100%);color:#fff;font:400 16px/1.55 var(--f);min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
 [dir=rtl] body{font-family:var(--fa)}
-a{color:var(--teal)}
-.top{background:var(--navy);color:#fff}
-.top .in{max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top img{height:30px;display:block}
+.top{max-width:1180px;width:100%;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top a{display:block;line-height:0}.top img{height:30px}
 .lang{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
-.lang button{border:0;background:transparent;color:#fff;font:600 .85rem/1 var(--f);padding:.45rem .8rem;cursor:pointer}
+.lang button{border:0;background:transparent;color:#fff;font:600 .85rem/1 var(--f);padding:.5rem .85rem;cursor:pointer;min-height:36px}
 .lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
 .lang button[data-l=ar]{font-family:var(--fa)}
-.hero{background:var(--navy);color:#fff;padding:28px 24px 56px}
-.hero .in{max-width:1080px;margin:0 auto}
-.kick{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8FC5D8}
+main{flex:1;max-width:1180px;width:100%;margin:0 auto;padding:12px 24px 40px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.kick{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
 [dir=rtl] .kick{letter-spacing:0}
-h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.08;letter-spacing:-.025em;margin:.5rem 0 .8rem;max-width:22ch}
-.hero p{max-width:62ch;color:#D3E5EB;font-size:1.1rem;margin:0}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;max-width:900px}
-.fact{border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 16px}
-.fact b{display:block;font-size:1.05rem;color:#fff}
-.fact span{color:#B9CDD2;font-size:.92rem}
-main{max-width:1080px;margin:-32px auto 0;padding:0 24px 64px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);box-shadow:0 10px 30px rgba(18,49,60,.08)}
-.card h2{margin:0 0 .3rem;font-size:1.5rem;color:var(--navy);letter-spacing:-.01em}
-.card .sub{margin:0 0 1.4rem;color:var(--muted)}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
-.full{grid-column:1/-1}
-label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.92rem;color:var(--navy)}
-label.f small{font-weight:400;color:var(--muted)}
-input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;font:inherit;color:var(--ink);background:#F4F7F7;border:1.5px solid transparent;border-radius:10px;padding:.75rem .9rem;outline:0}
-input:focus,select:focus,textarea:focus{border-color:var(--teal);background:#fff}
-textarea{min-height:110px;resize:vertical}
-.req::after{content:" *";color:var(--warm)}
-fieldset{border:0;margin:0;padding:0}
-legend{font-weight:600;font-size:.92rem;color:var(--navy);margin-bottom:8px}
-.cats{display:flex;flex-wrap:wrap;gap:8px}
-.cats label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:.45rem .85rem;cursor:pointer;font-size:.92rem;background:#fff}
-.cats input{accent-color:var(--teal);width:16px;height:16px}
-.cats label:has(input:checked){border-color:var(--teal);background:var(--soft);font-weight:600}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--muted)}
-.plin{margin:-6px 0 0;font-size:.85rem;color:var(--muted)}
-.consent input{margin-top:4px;accent-color:var(--teal);width:18px;height:18px;flex:none}
-.btn{grid-column:1/-1;justify-self:start;border:0;border-radius:12px;background:var(--teal);color:#fff;font:700 1.05rem/1 var(--f);padding:1rem 1.6rem;cursor:pointer}
-[dir=rtl] .btn{font-family:var(--fa)}
-.btn:hover{background:#1D536A}
-.btn[disabled]{opacity:.6;cursor:wait}
-.err{grid-column:1/-1;color:var(--err);font-weight:600;margin:0}
-.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
-.done{text-align:center;padding:24px 8px}
-.done .tick{width:64px;height:64px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:0 auto 14px}
-.done h2{font-size:1.7rem}
-.done p{max-width:52ch;margin:.4rem auto 0;color:var(--muted)}
-footer{max-width:1080px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:.88rem;display:flex;gap:16px;flex-wrap:wrap}
-@media (max-width:760px){form{grid-template-columns:1fr}.facts{grid-template-columns:1fr}h1{max-width:none}}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.025em;margin:.45rem 0 .9rem;text-wrap:balance}
+[dir=rtl] h1{letter-spacing:0;line-height:1.25}
+.soon{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(233,146,90,.55);color:var(--warm);border-radius:999px;padding:.4rem .9rem;font-weight:700;font-size:.95rem}
+.soon i{width:9px;height:9px;border-radius:50%;background:var(--warm);box-shadow:0 0 0 0 rgba(233,146,90,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(233,146,90,.55)}70%{box-shadow:0 0 0 10px rgba(233,146,90,0)}100%{box-shadow:0 0 0 0 rgba(233,146,90,0)}}
+p.sub{color:#D3E5EB;font-size:1.1rem;max-width:46ch;margin:1.1rem 0 1.6rem}
+.mail{font-weight:700;color:#fff;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 1.2rem;border-radius:10px;font-weight:700;text-decoration:none;font-size:1rem}
+.btn.p{background:var(--warm);color:#fff}.btn.s{border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.stage{position:relative;width:100%;aspect-ratio:620/292}
+.gear{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}.gear.r{animation-direction:reverse;animation-duration:9s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.bar{display:flex;align-items:center;gap:12px;margin:8px auto 0;max-width:420px;color:var(--mist);font-size:.9rem;font-weight:600}
+.bar .track{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sky));border-radius:999px;transition:width .5s ease}
+.bar b{color:#fff;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:end}
+footer{text-align:center;color:#7F9AA2;font-size:.85rem;padding:0 24px 22px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:0}.art{order:-1}p.sub{font-size:1.02rem}}
+@media(prefers-reduced-motion:reduce){.soon i,.gear{animation:none}}
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><a href="/" aria-label="i-DST home"><img src="/brand/logo-dark.svg" alt="i-DST Intelligent Distribution"></a>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false" lang="ar">عربي</button></div></div></div>
-<section class="hero"><div class="in">
-  <div class="kick" data-t="kick">For manufacturers</div>
-  <h1 data-t="h1">Bring your machines to the Middle East and North Africa.</h1>
-  <p data-t="lead">We are engineers who sell, install, commission and maintain production machinery in 16 markets, from Morocco to Oman. If you build machines and have no partner here yet, tell us who you are.</p>
-  <div class="facts">
-    <div class="fact"><b data-t="f1">16 markets, one team</b><span data-t="f1s">The GCC, the Levant, Iraq, Türkiye and North Africa.</span></div>
-    <div class="fact"><b data-t="f2">Engineers first</b><span data-t="f2s">We install, commission and maintain what we sell.</span></div>
-    <div class="fact"><b data-t="f3">Read by our founder</b><span data-t="f3s">Every registration goes to him, not to a sales queue.</span></div>
-  </div>
-</div></section>
-<main><div class="card" id="card">
-  <h2 data-t="h2">Connect with us</h2>
-  <p class="sub" data-t="sub">Two minutes. Fields marked * are needed.</p>
-  <form id="f" novalidate>
-    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <label class="f"><span class="req" data-t="company">Company</span><input type="text" name="company" required maxlength="100" autocomplete="organization"></label>
-    <label class="f"><span data-t="site">Company website</span><input type="url" name="site" maxlength="120" placeholder="https://" dir="ltr"></label>
-    <label class="f"><span class="req" data-t="country">Country</span><input type="text" name="country" required maxlength="60" autocomplete="country-name"></label>
-    <label class="f"><span class="req" data-t="name">Your name</span><input type="text" name="name" required maxlength="60" autocomplete="name"></label>
-    <label class="f"><span data-t="role">Your role</span><input type="text" name="role" maxlength="60" autocomplete="organization-title"></label>
-    <label class="f"><span class="req" data-t="email">Email</span><input type="email" name="email" required maxlength="120" autocomplete="email" dir="ltr"></label>
-    <label class="f"><span data-t="phone">Phone, with country code</span><input type="tel" name="phone" maxlength="20" autocomplete="tel" placeholder="+" dir="ltr" inputmode="tel"></label>
-    <label class="f"><span data-t="agents">Do you have agents in our markets today?</span>
-      <select name="agents"><option value="" data-t="choose">Choose one</option><option value="none" data-t="ag1">No, none</option><option value="some" data-t="ag2">In some markets</option><option value="most" data-t="ag3">In most markets</option></select></label>
-    <fieldset class="full"><legend data-t="what">What do you make?</legend>
-      <div class="cats">
-        <label><input type="checkbox" name="cats" value="packaging"><span data-t="c1">Packaging machines</span></label>
-        <label><input type="checkbox" name="cats" value="processing"><span data-t="c2">Processing equipment</span></label>
-        <label><input type="checkbox" name="cats" value="inspection"><span data-t="c3">Inspection and vision</span></label>
-        <label><input type="checkbox" name="cats" value="marking"><span data-t="c4">Marking and coding</span></label>
-        <label><input type="checkbox" name="cats" value="endofline"><span data-t="c5">End of line and palletizing</span></label>
-        <label><input type="checkbox" name="cats" value="robotics"><span data-t="c6">Robotics and automation</span></label>
-        <label><input type="checkbox" name="cats" value="parts"><span data-t="c7">Spare parts, tools and consumables</span></label>
-        <label><input type="checkbox" name="cats" value="other"><span data-t="c8">Something else</span></label>
-      </div></fieldset>
-    <label class="f full"><span data-t="catsOther">Your main machines, in a few words</span><input type="text" name="catsOther" maxlength="120"></label>
-    <label class="f full"><span data-t="catalogue">Link to your catalog</span><input type="url" name="catalogue" maxlength="200" placeholder="https://" dir="ltr"></label>
-    <label class="f full"><span data-t="msg">Anything else we should know</span><textarea name="msg" maxlength="800"></textarea></label>
-    <label class="consent full"><input type="checkbox" name="consent" value="yes" required><span><span data-t="consent">I agree that i-DST may contact me about this registration, as described in the</span> <a href="/privacy.html" target="_blank" rel="noopener" data-t="privacy">privacy notice</a>.</span></label>
-    <p class="plin full" data-t="plin">We use your details only to answer your request.</p>
-    <p class="err" id="err" hidden></p>
-    <button class="btn" type="submit" id="go" data-t="send">Send</button>
-  </form>
-</div></main>
-<footer><span>© i-DST Intelligent Distribution</span><a href="/" data-t="home">i-dst.com</a><a href="/privacy.html" data-t="privacy2">Privacy notice</a></footer>
+<header class="top"><a href="/" aria-label="i-DST home"><img src="/brand/logo-dark.svg" alt="i-DST Intelligent Distribution"></a>
+<div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">عربي</button></div></header>
+<main>
+<section>
+<div class="kick" data-t="kick">For machine builders</div>
+<h1 data-t="h1">We are building your page.</h1>
+<span class="soon"><i></i><span data-t="soon">Coming soon</span></span>
+<p class="sub"><span data-t="sub">A partner program for machine builders bringing their machines to the Middle East and North Africa. Until it is live, email us at</span> <a class="mail" href="mailto:sales@i-dst.com">sales@i-dst.com</a></p>
+<div class="acts"><a class="btn p" href="mailto:sales@i-dst.com" data-t="email">Email us</a><a class="btn s" href="/" data-t="home">Back to i-dst.com</a></div>
+</section>
+<section class="art" aria-hidden="true">
+<div class="stage"><svg id="rb" viewBox="10 88 620 292">
+<defs>
+<linearGradient id="arm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3B7E99"/><stop offset="1" stop-color="#24617A"/></linearGradient>
+<linearGradient id="arm2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8FC5D8"/><stop offset="1" stop-color="#4F95AE"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E9925A" stop-opacity=".55"/><stop offset="1" stop-color="#E9925A" stop-opacity="0"/></radialGradient>
+<pattern id="belt" width="22" height="14" patternUnits="userSpaceOnUse"><rect width="22" height="14" fill="#16303A"/><rect x="0" y="0" width="11" height="14" fill="#1E3E4A"/></pattern>
+</defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#8FC5D8" stroke-opacity=".09" stroke-width="1"/></pattern>
+<radialGradient id="fade" cx=".55" cy=".55" r=".6"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="gm"><rect x="0" y="0" width="640" height="400" fill="url(#fade)"/></mask>
+<rect x="0" y="80" width="640" height="300" fill="url(#grid)" mask="url(#gm)"/>
+<g id="gears" opacity=".5"></g>
+<g id="ghost"></g>
+<ellipse cx="330" cy="352" rx="290" ry="22" fill="#000" opacity=".22"/>
+<line x1="20" y1="340" x2="620" y2="340" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+<!-- conveyor -->
+<g><rect x="34" y="288" width="200" height="16" rx="8" fill="url(#belt)" id="beltR"/><rect x="34" y="288" width="200" height="16" rx="8" fill="none" stroke="#3B6B7C" stroke-width="2"/>
+<circle cx="44" cy="296" r="6" fill="#2B5565"/><circle cx="224" cy="296" r="6" fill="#2B5565"/>
+<rect x="56" y="304" width="8" height="36" fill="#22414C"/><rect x="204" y="304" width="8" height="36" fill="#22414C"/></g>
+<!-- machine frame being built -->
+<rect x="420" y="330" width="150" height="10" rx="3" fill="#2B5565"/>
+<g id="stack"></g>
+<!-- robot -->
+<rect x="296" y="318" width="68" height="22" rx="6" fill="#22414C" stroke="#3B6B7C" stroke-width="2"/>
+<rect x="318" y="246" width="24" height="76" rx="8" fill="#2B5565" stroke="#3B6B7C" stroke-width="2"/>
+<g id="carry"></g>
+<line id="a1" stroke="url(#arm)" stroke-width="20" stroke-linecap="round"/>
+<line id="a2" stroke="url(#arm2)" stroke-width="14" stroke-linecap="round"/>
+<circle id="j0" r="14" fill="#12313C" stroke="#8FC5D8" stroke-width="3"/>
+<circle id="j1" r="10" fill="#12313C" stroke="#8FC5D8" stroke-width="3"/>
+<g id="grip"><rect x="-12" y="-6" width="24" height="10" rx="3" fill="#E9925A"/><rect id="fl" x="-12" y="2" width="4" height="12" rx="2" fill="#E9925A"/><rect id="fr" x="8" y="2" width="4" height="12" rx="2" fill="#E9925A"/></g>
+<g id="sparks"></g>
+<circle id="led" cx="330" cy="262" r="4" fill="#E9925A"/>
+</svg></div>
+<div class="bar"><span data-t="building">Building</span><div class="track"><div class="fill" id="fill"></div></div><b id="pct">0%</b></div>
+</section>
+</main>
+<footer>© i-DST Intelligent Distribution</footer>
 <script>
-(function(){
-const API='https://idst-lead-5200-prod.twil.io';
-const T={en:{},ar:{
- kick:'للمصنّعين',h1:'اجلبوا آلاتكم إلى الشرق الأوسط وشمال أفريقيا.',
- lead:'نحن مهندسون نبيع آلات الإنتاج ونركّبها ونشغّلها ونصونها في 16 سوقًا، من المغرب إلى عُمان. إن كنتم تصنعون آلات وليس لديكم شريك هنا بعد، عرّفونا بأنفسكم.',
- f1:'16 سوقًا، فريق واحد',f1s:'دول الخليج والشام والعراق وتركيا وشمال أفريقيا.',f2:'المهندسون أولًا',f2s:'نركّب ونشغّل ونصون ما نبيعه.',f3:'يقرؤها مؤسسنا',f3s:'كل تسجيل يصل إليه مباشرة، لا إلى قائمة مبيعات.',
- h2:'تواصلوا معنا',sub:'دقيقتان. الحقول المعلّمة بـ * مطلوبة.',company:'الشركة',site:'موقع الشركة',country:'الدولة',name:'اسمك',role:'منصبك',email:'البريد الإلكتروني',phone:'الهاتف مع رمز الدولة',
- agents:'هل لديكم وكلاء في أسواقنا اليوم؟',choose:'اختر واحدًا',ag1:'لا، لا يوجد',ag2:'في بعض الأسواق',ag3:'في معظم الأسواق',what:'ماذا تصنعون؟',
- c1:'آلات التغليف',c2:'معدات التصنيع',c3:'الفحص والرؤية الآلية',c4:'الوسم والترميز',c5:'نهاية الخط والتحميل على المنصات',c6:'الروبوتات والأتمتة',c7:'قطع الغيار والأدوات والمستهلكات',c8:'شيء آخر',
- catsOther:'آلاتكم الرئيسية، بكلمات قليلة',catalogue:'رابط الكتالوج',msg:'أي شيء آخر نحتاج أن نعرفه',consent:'أوافق على أن تتواصل معي i-DST بخصوص هذا التسجيل، كما هو موضح في',plin:'نستخدم بياناتك فقط للرد على طلبك.',privacy:'إشعار الخصوصية',
- send:'إرسال',home:'i-dst.com',privacy2:'إشعار الخصوصية',
- thanks:'شكرًا لكم.',thanksP:'وصل تسجيلكم إلى مؤسسنا، وهو يراجع كل مصنّع بنفسه. سنتواصل معكم.',again:'وصلنا تسجيلكم بالفعل. شكرًا لكم.',
- bad:'يرجى التحقق من الشركة والاسم والدولة والبريد الإلكتروني.',badConsent:'يرجى وضع علامة على مربع الموافقة.',fail:'لم يصل التسجيل. يرجى المحاولة مرة أخرى.'}};
-const EN={thanks:'Thank you.',thanksP:'Your registration reached our founder, who reviews every manufacturer himself. We will be in touch.',again:'We already have your registration. Thank you.',
- bad:'Please check the company, your name, the country and your email.',badConsent:'Please tick the consent box.',fail:'Your registration did not reach us. Please try again.'};
-let L='en';
-document.querySelectorAll('[data-t]').forEach(e=>{T.en[e.dataset.t]=e.textContent});Object.assign(T.en,EN);
-const t=k=>(T[L][k]||T.en[k]||'');
-function setLang(l){L=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
-  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
-  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
-  try{localStorage.setItem('idst-lang',l)}catch(e){}}
+{
+const T={en:{kick:'For machine builders',h1:'We are building your page.',soon:'Coming soon',sub:'A partner program for machine builders bringing their machines to the Middle East and North Africa. Until it is live, email us at',email:'Email us',home:'Back to i-dst.com',building:'Building'},
+ ar:{kick:'لمصنّعي الآلات',h1:'نبني صفحتكم الآن.',soon:'قريبًا',sub:'برنامج شراكة لمصنّعي الآلات الذين يدخلون أسواق الشرق الأوسط وشمال أفريقيا. حتى يكتمل، راسلونا على',email:'راسلونا',home:'العودة إلى i-dst.com',building:'قيد البناء'}};
+function setLang(l){const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(v)e.textContent=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ try{localStorage.setItem('idst-lang',l)}catch(e){}}
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
-const q=new URLSearchParams(location.search);let pref=q.get('lang');try{pref=pref||localStorage.getItem('idst-lang')}catch(e){}
+let pref='';try{pref=localStorage.getItem('idst-lang')||''}catch(e){}
 if(pref==='ar'||(!pref&&/^ar/i.test(navigator.language||'')))setLang('ar');
-const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
-function show(m){err.textContent=m;err.hidden=!m}
-f.addEventListener('submit',async e=>{e.preventDefault();show('');
-  const d=new FormData(f);
-  if(!d.get('company')||!d.get('name')||!d.get('country')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.get('email')||''))return show(t('bad'));
-  if(!d.get('consent'))return show(t('badConsent'));
-  const body=new URLSearchParams();['website','company','site','country','name','role','email','phone','agents','catsOther','catalogue','msg'].forEach(k=>body.set(k,String(d.get(k)||'').trim()));
-  body.set('cats',d.getAll('cats').join(','));body.set('consent','yes');body.set('lang',L);body.set('cmp',q.get('cmp')||q.get('src')||'');
-  go.disabled=true;
-  try{const r=await fetch(API+'/supplier',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});const j=await r.json().catch(()=>({}));
-    if(!r.ok||!j.ok){go.disabled=false;return show(j.error?(L==='ar'?t('bad'):j.error):t('fail'))}
-    document.getElementById('card').innerHTML='<div class="done" role="status"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h2>'+t(j.again?'again':'thanks')+'</h2>'+(j.again?'':'<p>'+t('thanksP')+'</p>')+'</div>';
-    window.scrollTo({top:0,behavior:'smooth'})}
-  catch(x){go.disabled=false;show(t('fail'))}});
-})();
+
+// robot: picks blocks off the conveyor and builds a machine, then starts again
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const S={x:330,y:250},L1=118,L2=108,BW=44,BH=24,PICK={x:150,y:288-BH};
+const SLOTS=[{x:468,y:330-BH,c:'#2F6F86'},{x:516,y:330-BH,c:'#2F6F86'},{x:468,y:330-2*BH,c:'#3B7E99'},{x:516,y:330-2*BH,c:'#3B7E99'},{x:492,y:330-3*BH,c:'#E9925A',t:'i-DST'}];
+const mk=(tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);return e};
+const block=(c,t)=>{const g=mk('g',{});g.appendChild(mk('rect',{x:-BW/2,y:0,width:BW,height:BH,rx:4,fill:c,stroke:'rgba(255,255,255,.25)','stroke-width':1.5}));
+ if(t){const tx=mk('text',{x:0,y:16,'text-anchor':'middle','font-family':'Figtree,sans-serif','font-weight':800,'font-size':12,fill:'#fff'});tx.textContent=t;g.appendChild(tx)}
+ else g.appendChild(mk('rect',{x:-BW/2+6,y:7,width:BW-12,height:3,rx:1.5,fill:'rgba(255,255,255,.28)'}));return g};
+const ik=(tx,ty)=>{let dx=tx-S.x,dy=ty-S.y,d=Math.hypot(dx,dy);d=Math.min(d,L1+L2-1);const c2=(d*d-L1*L1-L2*L2)/(2*L1*L2),t2=Math.acos(Math.max(-1,Math.min(1,c2)));
+ const t1=Math.atan2(dy,dx)-Math.atan2(L2*Math.sin(t2),L1+L2*Math.cos(t2));return {ex:S.x+L1*Math.cos(t1),ey:S.y+L1*Math.sin(t1)}};
+const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const UP=150,CYC=2600;let placed=0,cur=0,t0=performance.now(),carry=null,next=null,sparkT=-1,hold=0,beltX=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function nextBlock(){cur=placed;const s=SLOTS[cur];next=block(s.c,s.t);$('carry').appendChild(next)}
+function reset(){$('stack').innerHTML='';placed=0;nextBlock()}
+function gear(cx,cy,r,n,cls){const pts=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n,rr=i%2?r:r*1.18,a2=a+Math.PI/n;pts.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)],[cx+rr*Math.cos(a2-.12),cy+rr*Math.sin(a2-.12)])}
+ const g=mk('g',{class:cls});g.appendChild(mk('path',{d:'M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z',fill:'none',stroke:'#8FC5D8','stroke-width':2}));
+ g.appendChild(mk('circle',{cx,cy,r:r*.38,fill:'none',stroke:'#8FC5D8','stroke-width':2}));$('gears').appendChild(g)}
+gear(556,140,28,10,'gear');gear(594,178,18,7,'gear r');gear(70,150,16,7,'gear r');
+SLOTS.forEach(s=>$('ghost').appendChild(mk('rect',{x:s.x-BW/2,y:s.y,width:BW,height:BH,rx:4,fill:'none',stroke:'#8FC5D8','stroke-opacity':.35,'stroke-dasharray':'4 4','stroke-width':1.5})));
+function progress(){const p=Math.round(placed/SLOTS.length*100);$('fill').style.width=p+'%';$('pct').textContent=p+'%'}
+function draw(tip,gripOpen){const e=ik(tip.x,tip.y);
+ $('a1').setAttribute('x1',S.x);$('a1').setAttribute('y1',S.y);$('a1').setAttribute('x2',e.ex);$('a1').setAttribute('y2',e.ey);
+ $('a2').setAttribute('x1',e.ex);$('a2').setAttribute('y1',e.ey);$('a2').setAttribute('x2',tip.x);$('a2').setAttribute('y2',tip.y-14);
+ $('j0').setAttribute('cx',S.x);$('j0').setAttribute('cy',S.y);$('j1').setAttribute('cx',e.ex);$('j1').setAttribute('cy',e.ey);
+ $('grip').setAttribute('transform',`translate(${tip.x},${tip.y-14})`);const o=gripOpen?3:0;
+ $('fl').setAttribute('x',-12-o);$('fr').setAttribute('x',8+o)}
+function sparks(x,y,k){const g=$('sparks');g.innerHTML='';if(k<0||k>1)return;
+ g.appendChild(mk('circle',{cx:x,cy:y,r:26*(1-k)+6,fill:'url(#glow)'}));
+ for(let i=0;i<7;i++){const a=-Math.PI*(i+1)/8,r=6+38*k;g.appendChild(mk('circle',{cx:x+Math.cos(a)*r,cy:y+Math.sin(a)*r*.8+16*k*k,r:2.2*(1-k)+.4,fill:i%2?'#E9925A':'#FFD3B0'}))}}
+function frame(now){
+ if(hold){if(now-hold>1800){hold=0;reset();t0=now;progress()}else{draw({x:lerp(330,330,0),y:UP+20},true);sparks(0,0,-1)}requestAnimationFrame(frame);return}
+ const s=SLOTS[cur],tgt={x:s.x,y:s.y},t=Math.min(1,(now-t0)/CYC);let tip,open=true,att=false;
+ if(t<.12){tip={x:PICK.x,y:lerp(UP,PICK.y,ease(t/.12))}}
+ else if(t<.2){tip={x:PICK.x,y:PICK.y};open=false;att=true}
+ else if(t<.6){const k=ease((t-.2)/.4);tip={x:lerp(PICK.x,tgt.x,k),y:lerp(PICK.y,tgt.y,k)-Math.sin(Math.PI*k)*(Math.min(PICK.y,tgt.y)-UP+30)};open=false;att=true}
+ else if(t<.72){tip={x:tgt.x,y:tgt.y};open=false;att=true}
+ else if(t<.8){tip={x:tgt.x,y:tgt.y}}
+ else{const k=ease((t-.8)/.2);tip={x:lerp(tgt.x,PICK.x,k),y:lerp(tgt.y,UP,Math.sin(Math.PI*k/2))}}
+ draw(tip,open);
+ if(next){let bx=att?tip.x:PICK.x,by=att?tip.y:PICK.y;if(!att&&t<.12)bx=lerp(60,PICK.x,ease(t/.12));next.setAttribute('transform',`translate(${bx},${by})`);
+  next.style.opacity=t<.04?String(t/.04):'1'}
+ if(t>=.72&&next){const g=next;g.setAttribute('transform',`translate(${tgt.x},${tgt.y})`);$('stack').appendChild(g);next=null;placed++;progress();sparkT=now}
+ if(sparkT>0)sparks(tgt.x,tgt.y,(now-sparkT)/450);
+ beltX=(beltX+.6)%22;$('beltR').setAttribute('x',34);$('belt').setAttribute('x',beltX);
+ $('led').setAttribute('fill',Math.floor(now/400)%2?'#E9925A':'#7A3F1F');
+ if(t>=1){t0=now;sparkT=-1;if(placed>=SLOTS.length){hold=now}else nextBlock()}
+ requestAnimationFrame(frame)}
+nextBlock();
+if(reduce){SLOTS.forEach((s,i)=>{const g=block(s.c,s.t);g.setAttribute('transform',`translate(${s.x},${s.y})`);$('stack').appendChild(g)});if(next)next.remove();placed=SLOTS.length;progress();draw({x:400,y:200},true)}
+else requestAnimationFrame(frame);
+}
 </script>
 </body>
 </html>
