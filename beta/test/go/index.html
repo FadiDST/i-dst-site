@@ -1066,7 +1066,7 @@ window.addEventListener('message',function(e){var d=e.data||{};if(d.hv==='lang')
 <script>/* 24 Nov: links with want=sched (digital cards "Schedule a call") open the Harvester with the time picker already open */
 if(new URLSearchParams(location.search).get("want")==="sched")addEventListener("load",function(){setTimeout(function(){var b=document.getElementById("bsch");if(b&&!b.disabled&&b.getAttribute("aria-expanded")!=="true")b.click()},400)});</script><script>/* ===== 24 Nov (Fadi approved 17:31) ===== */
 (function(){
-var N='12314422272',TX={en:'Hello i-DST, I would like to talk to an engineer.',ar:'مرحبًا i-DST، أود التحدث مع مهندس.'};
+var N='14144144044',TX={en:'Hello i-DST, I would like to talk to an engineer.',ar:'مرحبًا i-DST، أود التحدث مع مهندس.'};
 var mob=function(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)};
 function href(){var l=document.documentElement.lang==='ar'?'ar':'en';return 'https://wa.me/'+N+'?text='+encodeURIComponent(TX[l])}
 function sync(){document.querySelectorAll('.pvwa').forEach(function(a){a.href=href()})}
