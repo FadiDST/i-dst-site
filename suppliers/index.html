@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For machine builders · i-DST Intelligent Distribution</title>
-<meta name="description" content="The i-DST page for machine builders is being built. Coming soon.">
+<meta name="description" content="The i-DST platform for machine builders is being built. Coming soon.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/brand/favicon.svg">
 <link rel="stylesheet" href="/fonts/fonts.css">
+<script src="/brand/brand.js"></script>
 <!-- 29 Nov (Fadi): "building, coming soon" until the machine builders experience is built (Fri 4 Dec).
      The previous page (registration form) is in git history: commit decdc3d, suppliers/index.html. -->
 <style>
@@ -16,8 +17,8 @@
 html,body{margin:0;height:100%}
 body{background:radial-gradient(1200px 700px at 75% 35%,#1C4757 0%,var(--navy) 45%,var(--deep) 100%);color:#fff;font:400 16px/1.55 var(--f);min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
 [dir=rtl] body{font-family:var(--fa)}
-.top{max-width:1180px;width:100%;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top a{display:block;line-height:0}.top img{height:30px}
+.top{max-width:1160px;width:100%;margin:0 auto;padding:.7rem max(18px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top a{display:block;line-height:0;color:#fff}
 .lang{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
 .lang button{border:0;background:transparent;color:#fff;font:600 .85rem/1 var(--f);padding:.5rem .85rem;cursor:pointer;min-height:36px}
 .lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
@@ -50,15 +51,15 @@ footer{text-align:center;color:#7F9AA2;font-size:.85rem;padding:0 24px 22px}
 </style>
 </head>
 <body>
-<header class="top"><a href="/" aria-label="i-DST home"><img src="/brand/logo-dark.svg" alt="i-DST Intelligent Distribution"></a>
+<header class="top" dir="ltr"><a href="/" aria-label="i-DST home"><idst-logo tone="dark"></idst-logo></a>
 <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false">عربي</button></div></header>
 <main>
 <section>
 <div class="kick" data-t="kick">For machine builders</div>
-<h1 data-t="h1">We are building your page.</h1>
+<h1 data-t="h1">We're building your platform.</h1>
 <span class="soon"><i></i><span data-t="soon">Coming soon</span></span>
-<p class="sub"><span data-t="sub">A partner program for machine builders bringing their machines to the Middle East and North Africa. Until it is live, email us at</span> <a class="mail" href="mailto:sales@i-dst.com">sales@i-dst.com</a></p>
-<div class="acts"><a class="btn p" href="mailto:sales@i-dst.com" data-t="email">Email us</a><a class="btn s" href="/" data-t="home">Back to i-dst.com</a></div>
+<p class="sub"><span data-t="sub">A scalable partner program for machine builders to bring their machines to the MENA region. Until it's live, email us at</span> <a class="mail" href="mailto:makers@i-dst.com">makers@i-dst.com</a></p>
+<div class="acts"><a class="btn p" href="mailto:makers@i-dst.com" data-t="email">Email us</a><a class="btn s" href="/" data-t="home">Back to i-dst.com</a></div>
 </section>
 <section class="art" aria-hidden="true">
 <div class="stage"><svg id="rb" viewBox="10 88 620 292">
@@ -101,8 +102,8 @@ footer{text-align:center;color:#7F9AA2;font-size:.85rem;padding:0 24px 22px}
 <footer>© i-DST Intelligent Distribution</footer>
 <script>
 {
-const T={en:{kick:'For machine builders',h1:'We are building your page.',soon:'Coming soon',sub:'A partner program for machine builders bringing their machines to the Middle East and North Africa. Until it is live, email us at',email:'Email us',home:'Back to i-dst.com',building:'Building'},
- ar:{kick:'لمصنّعي الآلات',h1:'نبني صفحتكم الآن.',soon:'قريبًا',sub:'برنامج شراكة لمصنّعي الآلات الذين يدخلون أسواق الشرق الأوسط وشمال أفريقيا. حتى يكتمل، راسلونا على',email:'راسلونا',home:'العودة إلى i-dst.com',building:'قيد البناء'}};
+const T={en:{kick:'For machine builders',h1:'We\'re building your platform.',soon:'Coming soon',sub:'A scalable partner program for machine builders to bring their machines to the MENA region. Until it\'s live, email us at',email:'Email us',home:'Back to i-dst.com',building:'Building'},
+ ar:{kick:'لمصنّعي الآلات',h1:'نبني منصّتكم الآن.',soon:'قريبًا',sub:'برنامج شراكة قابل للتوسّع لمصنّعي الآلات، لإيصال آلاتهم إلى منطقة الشرق الأوسط وشمال أفريقيا. حتى يكتمل، راسلونا على',email:'راسلونا',home:'العودة إلى i-dst.com',building:'قيد البناء'}};
 function setLang(l){const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(v)e.textContent=v});
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
@@ -114,17 +115,17 @@ if(pref==='ar'||(!pref&&/^ar/i.test(navigator.language||'')))setLang('ar');
 // robot: picks blocks off the conveyor and builds a machine, then starts again
 const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
 const S={x:330,y:250},L1=118,L2=108,BW=44,BH=24,PICK={x:150,y:288-BH};
-const SLOTS=[{x:468,y:330-BH,c:'#2F6F86'},{x:516,y:330-BH,c:'#2F6F86'},{x:468,y:330-2*BH,c:'#3B7E99'},{x:516,y:330-2*BH,c:'#3B7E99'},{x:492,y:330-3*BH,c:'#E9925A',t:'i-DST'}];
+const SLOTS=[{x:468,y:330-BH,c:'#2F6F86'},{x:516,y:330-BH,c:'#2F6F86'},{x:468,y:330-2*BH,c:'#3B7E99'},{x:516,y:330-2*BH,c:'#3B7E99'},{x:492,y:330-3*BH,c:'#12313C'}];
 const mk=(tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);return e};
-const block=(c,t)=>{const g=mk('g',{});g.appendChild(mk('rect',{x:-BW/2,y:0,width:BW,height:BH,rx:4,fill:c,stroke:'rgba(255,255,255,.25)','stroke-width':1.5}));
- if(t){const tx=mk('text',{x:0,y:16,'text-anchor':'middle','font-family':'Figtree,sans-serif','font-weight':800,'font-size':12,fill:'#fff'});tx.textContent=t;g.appendChild(tx)}
- else g.appendChild(mk('rect',{x:-BW/2+6,y:7,width:BW-12,height:3,rx:1.5,fill:'rgba(255,255,255,.28)'}));return g};
+const block=c=>{const g=mk('g',{});g.appendChild(mk('rect',{x:-BW/2,y:0,width:BW,height:BH,rx:4,fill:c,stroke:'rgba(255,255,255,.3)','stroke-width':1.5}));
+ const tx=mk('text',{x:0,y:16.2,'text-anchor':'middle','font-family':'Figtree,sans-serif','font-weight':800,'font-size':11.5,fill:'#fff'});
+ [['i','#fff'],['-','#E9925A'],['DST','#fff']].forEach(([w,f])=>{const sp=mk('tspan',{fill:f});sp.textContent=w;tx.appendChild(sp)});g.appendChild(tx);return g};
 const ik=(tx,ty)=>{let dx=tx-S.x,dy=ty-S.y,d=Math.hypot(dx,dy);d=Math.min(d,L1+L2-1);const c2=(d*d-L1*L1-L2*L2)/(2*L1*L2),t2=Math.acos(Math.max(-1,Math.min(1,c2)));
  const t1=Math.atan2(dy,dx)-Math.atan2(L2*Math.sin(t2),L1+L2*Math.cos(t2));return {ex:S.x+L1*Math.cos(t1),ey:S.y+L1*Math.sin(t1)}};
 const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const UP=150,CYC=2600;let placed=0,cur=0,t0=performance.now(),carry=null,next=null,sparkT=-1,hold=0,beltX=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function nextBlock(){cur=placed;const s=SLOTS[cur];next=block(s.c,s.t);$('carry').appendChild(next)}
+function nextBlock(){cur=placed;const s=SLOTS[cur];next=block(s.c);$('carry').appendChild(next)}
 function reset(){$('stack').innerHTML='';placed=0;nextBlock()}
 function gear(cx,cy,r,n,cls){const pts=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n,rr=i%2?r:r*1.18,a2=a+Math.PI/n;pts.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)],[cx+rr*Math.cos(a2-.12),cy+rr*Math.sin(a2-.12)])}
  const g=mk('g',{class:cls});g.appendChild(mk('path',{d:'M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z',fill:'none',stroke:'#8FC5D8','stroke-width':2}));
@@ -160,7 +161,7 @@ function frame(now){
  if(t>=1){t0=now;sparkT=-1;if(placed>=SLOTS.length){hold=now}else nextBlock()}
  requestAnimationFrame(frame)}
 nextBlock();
-if(reduce){SLOTS.forEach((s,i)=>{const g=block(s.c,s.t);g.setAttribute('transform',`translate(${s.x},${s.y})`);$('stack').appendChild(g)});if(next)next.remove();placed=SLOTS.length;progress();draw({x:400,y:200},true)}
+if(reduce){SLOTS.forEach((s,i)=>{const g=block(s.c);g.setAttribute('transform',`translate(${s.x},${s.y})`);$('stack').appendChild(g)});if(next)next.remove();placed=SLOTS.length;progress();draw({x:400,y:200},true)}
 else requestAnimationFrame(frame);
 }
 </script>
