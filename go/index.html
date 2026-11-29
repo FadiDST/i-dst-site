@@ -1291,7 +1291,7 @@ function countryOpen(kb){
  const v=$('ctry').value,world=!!WD[v]||v==='XX';
  open({anchor:$('cselBtn'),kb,title:T('Country','الدولة'),width:Math.max($('cselBtn').offsetWidth,250),
   groups:GR.map(g=>({h:T(g[0],g[1]),items:g[2].map(cc=>({v:cc,flag:FLAG(cc),label:cName(cc),sel:cc===v}))})),
-  other:{label:T('Other country','دولة أخرى'),flag:'🌐',sub:WD[v]?cName(v):'',right:''},
+  other:{label:T('Other countries','دول أخرى'),flag:'🌐',sub:WD[v]?cName(v):'',right:''},
   side:()=>Object.keys(WD).map(cc=>({v:cc,flag:FLAG(cc),label:cName(cc),right:WD[cc],sel:cc===v})).filter(x=>x.label&&x.label!==x.v).sort((a,b)=>{const n=x=>x.replace(/[أإآ]/g,'ا');return n(a.label).localeCompare(n(b.label),L)}),
   pick:cc=>{if(WD[cc])addWorld(cc);cPick(cc)}});
  if(world&&P)P.m.querySelector('.pko').classList.add('cur');
