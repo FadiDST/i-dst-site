@@ -820,7 +820,7 @@ const t=k=>(T[L][k]!==undefined?T[L][k]:T.en[k]);
 // summit window (Amman time) and bookable days: from Sat 12 Dec, Friday off, 09:00 to 17:50 Amman, 10-minute calls
 const EXPO_FROM=Date.parse('2026-12-06T00:00:00+03:00'),EXPO_TO=Date.parse('2026-12-11T00:00:00+03:00');
 let MODE='expo';if(0)MODE=(QS.get('mode')||'').toLowerCase();if(MODE!=='expo'&&MODE!=='normal')MODE=(Date.now()>=EXPO_FROM&&Date.now()<EXPO_TO)?'expo':'normal';if(PREVIEW&&!QS.get('mode'))MODE='expo';
-let DAYS=[];const EV='interpack2026',API="https://idst-lead-5200-beta.twil.io",OPEN_H=11,LAST_H=18;
+let DAYS=[];const EV='interpack2026',API="https://idst-lead-5200-prod.twil.io",OPEN_H=11,LAST_H=18;
 const ammanParts=t=>Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Amman',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));
 const ammanMidnight=t=>{const p=ammanParts(t);return Date.parse(p.year+'-'+p.month+'-'+p.day+'T00:00:00+03:00')};
 const minLead=()=>Date.now()+36e5; // customers book at least 3 hours ahead
