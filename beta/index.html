@@ -1500,7 +1500,7 @@ function setLang(l){if(!LANGS[l])return;LANG=l;try{localStorage.setItem("idst-la
   function ammanInstant(y,m,d,h){let t=Date.UTC(y,m-1,d,h);for(let k=0;k<2;k++){const p=parts(t,HQ);const got=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour);t+=Date.UTC(y,m-1,d,h)-got}return t}
   const T12=(ms,tz)=>new Date(ms).toLocaleTimeString(LOC()==="en-GB"?"en-US":LOC(),{hour:"numeric",minute:"2-digit",hour12:true,timeZone:tz});window.T12=T12;const fmtTime=(ms,tz)=>T12(ms,tz);
   function isOpen(){if(location.hash==="#open")return true;if(location.hash==="#closed")return false;
-    const p=parts(Date.now(),HQ);return (p.weekday!=="Fri"||["2026-12-04"].includes(p.year+"-"+p.month+"-"+p.day))&&+p.hour>=OPEN_H&&+p.hour<CLOSE_H}
+    const p=parts(Date.now(),HQ);return (p.weekday!=="Fri"||["2026-12-04"].includes(p.year+"-"+p.month+"-"+p.day))&&+p.hour>=OPEN_H&&+p.hour<(({"2026-12-03":20,"2026-12-02":24})[p.year+"-"+p.month+"-"+p.day]||CLOSE_H)}
   let pickT=null,pickDayKey=null,LATER=false;
   window.__needSched=()=>(!isOpen()||LATER)&&pickT===null;
   window.__openSched=()=>{buildSched();document.getElementById("smodal").hidden=false};

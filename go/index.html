@@ -916,7 +916,7 @@ function render(){
  $('plink').href='/privacy.html'+(L==='ar'?'?lang=ar':'');
 }
 const OPEN_DATES=['2026-12-04']; // 2 Dec (Fadi): open this Friday only, after Thursday's launch email
-const OPEN=()=>{const p=ammanParts(Date.now());return (p.weekday!=='Fri'||OPEN_DATES.includes(p.year+'-'+p.month+'-'+p.day))&&+p.hour>=9&&+p.hour<18};
+const OPEN=()=>{const p=ammanParts(Date.now());return (p.weekday!=='Fri'||OPEN_DATES.includes(p.year+'-'+p.month+'-'+p.day))&&+p.hour>=9&&+p.hour<(({'2026-12-03':20,'2026-12-02':24})[p.year+'-'+p.month+'-'+p.day]||18)} /* 2 Dec 20:46 Fadi: open to 20:00 on Thu 3 Dec only; Wed 2 Dec evening = Ammar's stress test */;
 function syncWaves(){requestAnimationFrame(()=>{try{document.getAnimations().forEach(a=>{if(['wvG','wvO','glG','glO','wvGL','wvOL','glG2','glO2','phs','phg'].includes(a.animationName))a.startTime=-(performance.timeOrigin%2000)})}catch(e){}})}
 function cityOf(){let c=TZ.split('/').pop().replace(/_/g,' ');if(L==='ar'&&CITY_AR[c])c=CITY_AR[c];return c}
 function drawStrip(ex,inh,open){const p=ammanParts(Date.now()),a=Date.parse(p.year+'-'+p.month+'-'+p.day+'T09:00:00+03:00'),b=a+9*36e5;
