@@ -1089,7 +1089,7 @@ html[lang=ar] .hv5-lab{letter-spacing:0}
 html[lang=ar] .hv5-q p{line-height:1.6}
 .hv5-who{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding-top:clamp(4px,1vw,10px)}
 .hv5-nm{display:grid;gap:.15rem}.hv5-nm b{color:#fff;font-size:1.08rem}.hv5-nm>span{color:#9DB0B2;font-size:.92rem}
-.hv5-hl{height:18px;width:auto;opacity:.95}
+.hv5-hl{height:24px;width:auto;opacity:.95}
 .hv5-vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,24px)}
 .hv5-v{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg,20px);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .hv5-vf{position:relative;aspect-ratio:16/9;background:#0A1416}
@@ -1114,6 +1114,12 @@ html[lang=ar] .hv5-go{padding:6px 6px 6px 16px}
 .hv5-v video::cue{font-family:Figtree,system-ui,sans-serif;font-weight:600;font-size:clamp(14px,1.6vw,18px);line-height:1.35;color:#fff;background:rgba(10,20,22,.78)}
 html[data-theme=dark] .hv5-ceo{background:#0F2730;box-shadow:0 0 0 1px #26393F}
 @media (max-width:760px){.hv5-ceo{grid-template-columns:1fr;text-align:start}.hv5-ph{max-width:220px;aspect-ratio:4/5}.hv5-vids{grid-template-columns:1fr}.hv5-ceo::before{display:none}}
+.hv5-tc{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);width:min(88%,560px);margin:0;z-index:2;text-align:center;pointer-events:none;transition:opacity .2s}
+.hv5-tc>span{display:none;font-family:Figtree,system-ui,sans-serif;font-weight:500;font-size:clamp(13px,1.45vw,16.5px);line-height:1.5;color:#fff;background:rgba(10,20,22,.78);padding:3px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hv5-tc b{font-weight:800}
+.hv5.cc-en .hv5-tc .t-en,.hv5.cc-ar .hv5-tc .t-ar{display:inline}
+.hv5-v.on .hv5-tc{opacity:0}
+@media (max-width:760px){.hv5-tc{left:auto;right:10px;transform:none;bottom:10px;width:calc(100% - 76px);text-align:start}html[dir=rtl] .hv5-tc{right:auto;left:10px}.hv5-tc>span{font-size:12px;line-height:1.5;padding:2px 6px}.hv5-go{padding:5px!important;bottom:10px;inset-inline-start:10px}.hv5-go>span{display:none}.hv5-go i{width:42px;height:42px}.hv5-nt>span{padding-inline-start:0;border:0;flex-basis:100%}}
 </style>
 </head>
 <body><div id="gate"><form onsubmit="return idstGate(event)"><b>i-DST preview</b><small>This site is in private preview.</small><input id="gpw" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" aria-label="Password"><span class="er" id="ger"></span><button>Enter</button></form></div><script>(function(){var lk=document.documentElement.classList.contains("lk");if(!lk){var g=document.getElementById("gate");g&&g.remove();}})();async function idstGate(e){e.preventDefault();var v=document.getElementById("gpw").value;var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));var h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");if(h==="b7e60b19dbf9d2bcb319ba66eec45eb9c67f205f537f36ec18f2896f9febb742"){try{sessionStorage.setItem("idst_ok","1")}catch(_){}document.documentElement.classList.remove("lk");document.getElementById("gate").remove();}else{document.getElementById("ger").textContent="Wrong password.";}return false}</script>
@@ -1292,29 +1298,29 @@ html[data-theme=dark] .hv5-ceo{background:#0F2730;box-shadow:0 0 0 1px #26393F}
       <h2>The machine builders we work with.</h2>
       
     </div>
-    <div class="hv5" data-noi18n data-chg="2 Dec 16:10 Fadi: CC language switch EN/AR, title beside the name, Oriol line on one line, CEO card tighter. 16:00: Hamer in their own words. Albert as the CEO's word (photo, no video), Cristina and Oriol videos with EN/AR subtitles">
+    <div class="hv5" data-noi18n data-chg="2 Dec 16:19 Fadi: thumbnails show the line where they talk about Intelligent Distribution, stronger one-liner for Oriol, Hamer logo bigger. 16:10: CC language switch EN/AR, title beside the name, Oriol line on one line, CEO card tighter. 16:00: Hamer in their own words. Albert as the CEO's word (photo, no video), Cristina and Oriol videos with EN/AR subtitles">
       <figure class="hv5-ceo">
         <div class="hv5-ph"><img src="/media/hamer/albert.jpg" alt="Albert Schiess, CEO of Hamer Packaging Technology, at the Hamer factory in La Granada" width="752" height="1000" loading="lazy" decoding="async"></div>
         <div class="hv5-qb">
           <span class="hv5-lab"><span class="l-en">From the CEO of Hamer</span><span class="l-ar" lang="ar">كلمة الرئيس التنفيذي لـ Hamer</span></span>
           <blockquote class="hv5-q"><p><span class="l-en">Intelligent Distribution is our exclusive representative in the Middle East and North Africa. They know our solutions well, and you can trust their team.</span><span class="l-ar" lang="ar"><bdi>Intelligent Distribution</bdi> هي ممثلنا الحصري في الشرق الأوسط وشمال أفريقيا. يعرفون حلولنا جيدًا، ويمكنكم الثقة بفريقهم.</span></p></blockquote>
-          <figcaption class="hv5-who"><span class="hv5-nm"><b>Albert Schiess</b><span><span class="l-en">CEO, </span><span class="l-ar" lang="ar">الرئيس التنفيذي، </span><bdi>Hamer Packaging Technology</bdi></span></span><img class="hv5-hl" src="/img/hamer-logo.svg" alt="Hamer" width="74" height="18"></figcaption>
+          <figcaption class="hv5-who"><span class="hv5-nm"><b>Albert Schiess</b><span><span class="l-en">CEO, </span><span class="l-ar" lang="ar">الرئيس التنفيذي، </span><bdi>Hamer Packaging Technology</bdi></span></span><img class="hv5-hl" src="/img/hamer-logo.svg" alt="Hamer" width="99" height="24"></figcaption>
         </div>
       </figure>
       <div class="hv5-vids">
       <article class="hv5-v" data-v="cristina">
         <div class="hv5-vf"><video preload="none" playsinline poster="/media/hamer/cristina.jpg" width="1280" height="720" aria-label="Cristina, Hamer Packaging Technology"><source src="/media/hamer/cristina.mp4" type="video/mp4"><track kind="subtitles" srclang="en" label="English" src="/media/hamer/cristina.en.vtt"><track kind="subtitles" srclang="ar" label="العربية" src="/media/hamer/cristina.ar.vtt"></video>
           <button class="hv5-go" type="button" aria-label="Watch Cristina, Commercial Director at Hamer"><i><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></i><span><span class="l-en">Watch · 15 s</span><span class="l-ar" lang="ar">شاهد · 15 ث</span></span></button>
-          <div class="hv5-cc" role="group" aria-label="Subtitles"><span class="hv5-cct" aria-hidden="true">CC</span><button type="button" data-cc="en" aria-label="English subtitles">EN</button><button type="button" data-cc="ar" lang="ar" aria-label="ترجمة عربية">عربي</button></div></div>
+          <p class="hv5-tc" aria-hidden="true"><span class="t-en">“Together with <b>Intelligent Distribution</b>, we support you through the whole process.”</span><span class="t-ar" lang="ar" dir="rtl">مع <b dir="ltr">Intelligent Distribution</b> نرافقكم في كل مراحل المشروع.</span></p><div class="hv5-cc" role="group" aria-label="Subtitles"><span class="hv5-cct" aria-hidden="true">CC</span><button type="button" data-cc="en" aria-label="English subtitles">EN</button><button type="button" data-cc="ar" lang="ar" aria-label="ترجمة عربية">عربي</button></div></div>
         <div class="hv5-m"><div class="hv5-nt"><b>Cristina</b><span><span class="l-en">Commercial Director, </span><span class="l-ar" lang="ar">المديرة التجارية، </span><bdi>Hamer Packaging Technology</bdi></span></div>
           <p><span class="l-en">“From the first offer to after-sales service.”</span><span class="l-ar" lang="ar">من العرض الأول حتى خدمة ما بعد البيع.</span></p></div>
       </article>
       <article class="hv5-v" data-v="oriol">
         <div class="hv5-vf"><video preload="none" playsinline poster="/media/hamer/oriol.jpg" width="1280" height="720" aria-label="Oriol, Hamer Packaging Technology"><source src="/media/hamer/oriol.mp4" type="video/mp4"><track kind="subtitles" srclang="en" label="English" src="/media/hamer/oriol.en.vtt"><track kind="subtitles" srclang="ar" label="العربية" src="/media/hamer/oriol.ar.vtt"></video>
           <button class="hv5-go" type="button" aria-label="Watch Oriol, Technical Director at Hamer"><i><svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg></i><span><span class="l-en">Watch · 17 s</span><span class="l-ar" lang="ar">شاهد · 17 ث</span></span></button>
-          <div class="hv5-cc" role="group" aria-label="Subtitles"><span class="hv5-cct" aria-hidden="true">CC</span><button type="button" data-cc="en" aria-label="English subtitles">EN</button><button type="button" data-cc="ar" lang="ar" aria-label="ترجمة عربية">عربي</button></div></div>
+          <p class="hv5-tc" aria-hidden="true"><span class="t-en">“<b>Intelligent Distribution</b> has the technical expertise to handle installation and maintenance at your plant.”</span><span class="t-ar" lang="ar" dir="rtl">تمتلك <b dir="ltr">Intelligent Distribution</b> الخبرة التقنية لتتولى التركيب والصيانة في مصنعكم.</span></p><div class="hv5-cc" role="group" aria-label="Subtitles"><span class="hv5-cct" aria-hidden="true">CC</span><button type="button" data-cc="en" aria-label="English subtitles">EN</button><button type="button" data-cc="ar" lang="ar" aria-label="ترجمة عربية">عربي</button></div></div>
         <div class="hv5-m"><div class="hv5-nt"><b>Oriol</b><span><span class="l-en">Technical Director, </span><span class="l-ar" lang="ar">المدير التقني، </span><bdi>Hamer Packaging Technology</bdi></span></div>
-          <p><span class="l-en">“Installation and maintenance at your plant.”</span><span class="l-ar" lang="ar">التركيب والصيانة في مصنعكم.</span></p></div>
+          <p><span class="l-en">“Every machine meets your requirements before it leaves the factory.”</span><span class="l-ar" lang="ar">كل ماكينة تلبي متطلباتكم قبل أن تغادر المصنع.</span></p></div>
       </article>
       </div>
     </div>
@@ -1974,7 +1980,7 @@ window.addEventListener('message',function(e){var d=e.data||{};if(d.hv==='cta'&&
 function L(){return pick||(document.documentElement.lang==='ar'?'ar':'en')}
 function tr(v){for(var i=0;i<v.textTracks.length;i++){var t=v.textTracks[i];t.mode=t.language===L()?'showing':'disabled'}}
 var vs=[].slice.call(document.querySelectorAll('.hv5-v'));
-function sync(){var l=L();document.querySelectorAll('.hv5-cc button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cc===l?'true':'false')});
+function sync(){var l=L();document.querySelectorAll('.hv5').forEach(function(h){h.classList.toggle('cc-ar',l==='ar');h.classList.toggle('cc-en',l!=='ar')});document.querySelectorAll('.hv5-cc button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.cc===l?'true':'false')});
  vs.forEach(function(a){var v=a.querySelector('video');if(v&&a.classList.contains('on'))tr(v)})}
 document.querySelectorAll('.hv5-cc button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();pick=b.dataset.cc;try{localStorage.setItem(K,pick)}catch(x){}sync()})});
 vs.forEach(function(a){var v=a.querySelector('video'),b=a.querySelector('.hv5-go');if(!v||!b)return;
