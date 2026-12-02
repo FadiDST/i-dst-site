@@ -1148,8 +1148,9 @@ qrTx();new MutationObserver(qrTx).observe(document.documentElement,{attributes:t
 /* 25 Nov 07:15 (#291): with Name and Company side by side on phones, the name example shows the first name only so it never gets cut off */
 (function(){var i=document.getElementById('name');if(!i)return;var busy=false;
  function fit(){if(busy)return;var p=i.getAttribute('placeholder')||'';var full=i.dataset.full||p;
-  if(p!==full&&p!==full.split(/\s+/)[0]){full=p;i.dataset.full=p}
-  var want=(matchMedia('(max-width:560px)').matches&&i.offsetWidth&&i.offsetWidth<220)?full.split(/\s+/)[0]:full;
+  if(p!==full&&p!==full.split(/\s+/)[0]&&p!==full.replace(/^your\s+/i,'').replace(/^./,function(c){return c.toUpperCase()})){full=p;i.dataset.full=p}
+  var short=/^your\s+/i.test(full)?full.replace(/^your\s+/i,'').replace(/^./,function(c){return c.toUpperCase()}):full.split(/\s+/)[0]; /* 2 Dec (Fadi): 'Your name' shortens to 'Name', never 'Your' */
+  var want=(matchMedia('(max-width:560px)').matches&&i.offsetWidth&&i.offsetWidth<220)?short:full;
   if(want&&want!==p){busy=true;i.dataset.full=full;i.setAttribute('placeholder',want);busy=false}}
  fit();addEventListener('resize',fit);try{new MutationObserver(fit).observe(i,{attributes:true,attributeFilter:['placeholder']})}catch(e){}
 })();
