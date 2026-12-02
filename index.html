@@ -528,20 +528,23 @@ html[data-theme=dark] #curBtn,html[data-theme=dark] .curmenu{background:var(--su
 section#contact{padding-top:clamp(40px,5vw,64px)!important;padding-bottom:clamp(40px,5vw,64px)!important}
 footer .legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 footer .legal{display:inline-flex;gap:.9rem;flex-wrap:wrap}
-/* 2 Dec (Fadi 08:26, option 1): corporate footer in columns, no icons */
-footer{padding-block:44px 26px}
+/* 2 Dec (Fadi 08:26, option 1; 08:33 colours per rulebook v0.5 3 and 5): corporate footer in columns */
+footer{padding-block:44px 26px;color:#9DB0B2}
 footer .fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding-bottom:28px;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,.09)}
-footer .fbrand img{display:block;height:33px;width:auto}
-footer .ftag{margin:12px 0 0;font-size:.85rem;color:#8FA8AD}
-footer h4{margin:0 0 .7rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#6F8C93;font-weight:700}
+footer .fbrand{display:flex;align-items:center;gap:16px;align-self:start}
+footer .fbrand img{display:block;height:42px;width:auto;flex:none}
+footer .ftag{margin:0;padding-inline-start:16px;border-inline-start:2px solid #E9925A;display:flex;flex-direction:column;font-size:1.02rem;font-weight:700;line-height:1.3;letter-spacing:-.005em}
+footer .ftag .m1{color:#FFFFFF}footer .ftag .m2{color:#E9925A}
+footer h4{margin:0 0 .7rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#5AA9C8;font-weight:700}
 html[dir=rtl] footer h4{letter-spacing:0;font-size:.8rem}
-footer .fcols ul{list-style:none;margin:0;padding:0}footer .fcols li{margin:0 0 .45rem;color:#E3ECEA;font-size:.92rem}
-footer .fcols a{color:#E3ECEA;text-decoration:none}footer .fcols a:hover,footer .fcols a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
-footer .fcols div:last-child li,footer .fcols div:last-child a{color:#8FA8AD}
+footer .fcols ul{list-style:none;margin:0;padding:0}footer .fcols li{margin:0 0 .45rem;color:#E6EEED;font-size:.92rem}
+footer .fcols a{color:#E6EEED;text-decoration:none}
+footer .fcols a:hover,footer .fcols a:focus-visible{color:#FFFFFF;text-decoration:underline;text-decoration-color:#E9925A;text-underline-offset:4px}
+footer .fcols>div:last-child li,footer .fcols>div:last-child a{color:#9DB0B2}
 footer .fcols a.wabtn{display:inline-flex;align-items:center;gap:.45rem;padding:0;flex-direction:row;vertical-align:top;line-height:1.5}
 footer .fcols a.wabtn svg{flex:none}
-footer .fbot{font-size:.8rem}
-@media (max-width:760px){footer .fcols{grid-template-columns:1fr 1fr;gap:26px 18px}footer .fbrand{grid-column:1/-1}footer .fcols>div:last-child{grid-column:1/-1}}
+footer .fbot{font-size:.8rem;color:#9DB0B2}
+@media (max-width:760px){footer .fcols{grid-template-columns:1fr 1fr;gap:28px 18px}footer .fbrand{grid-column:1/-1}footer .fcols>div:last-child{grid-column:1/-1}}
 /* Header: language and location on the left next to i-DST; five small icons on the right */
 .topbar{flex-wrap:wrap}
 .topbar .logo{order:0}
@@ -1322,7 +1325,7 @@ html.chgon .chgbtn i{background:#fff;color:#E9925A}
 </section>
 </main>
 <footer>
-<div class="wrap fcols"><div class="fbrand"><img src="/brand/logo-dark.svg" alt="i-DST Intelligent Distribution" width="72" height="33"><p class="ftag">Led by engineers. Accelerated by AI.</p></div><div><h4>Contact</h4><ul><li><a href="tel:+14144144044"><span dir="ltr" data-noi18n>+1 414 414 4044</span></a></li><li><a class="wabtn fwa" href="https://wa.me/14144144044" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2.2 21.8l4.95-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-2.94.77.79-2.86-.2-.3a8.2 8.2 0 1 1 6.83 3.72zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.83-.2-.48-.4-.42-.56-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg><span>WhatsApp</span></a></li><li><a href="mailto:sales@i-dst.com"><span dir="ltr" data-noi18n>sales@i-dst.com</span></a></li></ul></div><div><h4>Office</h4><ul><li>Amman, Jordan</li></ul></div><div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="cookies.html">Cookies and storage</a></li><li><a href="terms.html">Terms of use</a></li></ul></div></div>
+<div class="wrap fcols"><div class="fbrand"><img src="/brand/logo-dark.svg" alt="i-DST Intelligent Distribution" width="92" height="42"><p class="ftag"><span class="m1">Led by engineers.</span><span class="m2">Accelerated by AI.</span></p></div><div><h4>Contact</h4><ul><li><a href="tel:+14144144044"><span dir="ltr" data-noi18n>+1 414 414 4044</span></a></li><li><a class="wabtn fwa" href="https://wa.me/14144144044" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2.2 21.8l4.95-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-2.94.77.79-2.86-.2-.3a8.2 8.2 0 1 1 6.83 3.72zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.83-.2-.48-.4-.42-.56-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></svg><span>WhatsApp</span></a></li><li><a href="mailto:sales@i-dst.com"><span dir="ltr" data-noi18n>sales@i-dst.com</span></a></li></ul></div><div><h4>Office</h4><ul><li>Amman, Jordan</li></ul></div><div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="cookies.html">Cookies and storage</a></li><li><a href="terms.html">Terms of use</a></li></ul></div></div>
 <div class="wrap fbot"><span><span dir="ltr">© 2026 Intelligent Distribution (i-DST).</span> <span>All rights reserved.</span></span></div></footer>
 
 <script>
