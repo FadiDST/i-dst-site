@@ -103,7 +103,7 @@ footer{text-align:center;color:#7F9AA2;font-size:.85rem;padding:0 24px 22px}
 <script>
 {
 const T={en:{kick:'For machine builders',h1:'We\'re building your platform.',soon:'Coming soon',sub:'A scalable partner program for machine builders to bring their machines to the MENA region. Until it\'s live, email us at',email:'Email us',home:'Back to i-dst.com',building:'Building'},
- ar:{kick:'لمصنّعي الآلات',h1:'نبني منصّتكم الآن.',soon:'قريبًا',sub:'برنامج شراكة قابل للتوسّع لمصنّعي الآلات، لإيصال آلاتهم إلى منطقة الشرق الأوسط وشمال أفريقيا. حتى يكتمل، راسلونا على',email:'راسلونا',home:'العودة إلى i-dst.com',building:'قيد البناء'}};
+ ar:{kick:'لمصنّعي الآلات',h1:'نبني منصّتكم الآن.',soon:'قريبًا',sub:'برنامج شراكة قابل للتوسّع لمصنّعي الآلات، لإيصال آلاتهم إلى منطقة الشرق الأوسط وشمال أفريقيا. إلى أن يكتمل، راسلونا على',email:'راسلونا',home:'العودة إلى i-dst.com',building:'قيد البناء'}};
 function setLang(l){const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(v)e.textContent=v});
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
