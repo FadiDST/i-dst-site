@@ -821,7 +821,7 @@ const ammanParts=t=>Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone
 const ammanMidnight=t=>{const p=ammanParts(t);return Date.parse(p.year+'-'+p.month+'-'+p.day+'T00:00:00+03:00')};
 const minLead=()=>Date.now()+3*36e5; // customers book at least 3 hours ahead
 function buildDays(){DAYS=[];const s=MODE==='expo'?Date.parse('2026-12-12T00:00:00+03:00'):ammanMidnight(Date.now());
- /* 2 Dec 23:45 (Ammar): every working day of the week is always there to pick (Saturday to Thursday at least once), not a count of 6 days */for(let i=0,W=new Set();i<21&&![6,0,1,2,3,4].every(x=>W.has(x));i++){const d0=s+i*864e5;if(new Date(d0+3*36e5).getUTCDay()===5&&!['2026-12-04'].includes(new Date(d0+3*36e5).toISOString().slice(0,10)))continue;if(d0+(LAST_H*60+50)*6e4<minLead())continue;DAYS.push(d0);W.add(new Date(d0+3*36e5).getUTCDay())}}
+ /* 2 Dec 23:45 (Ammar): every working day of the week is always there to pick (Saturday to Thursday at least once), not a count of 6 days */for(let i=0,W=new Set();i<21&&![6,0,1,2,3,4].every(x=>W.has(x));i++){const d0=s+i*864e5;if(new Date(d0+3*36e5).getUTCDay()===5)continue; /* 3 Dec 00:00 (Ammar): no Friday in any booking calendar */if(d0+(LAST_H*60+50)*6e4<minLead())continue;DAYS.push(d0);W.add(new Date(d0+3*36e5).getUTCDay())}}
 let TZ=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'Asia/Amman';
 let DAY=null,HR=null,MIN=null; // HR,MIN are Amman clock values
 const loc=()=>L==='ar'?'ar-u-nu-latn':'en-GB';

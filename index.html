@@ -1508,7 +1508,7 @@ function setLang(l){if(!LANGS[l])return;LANG=l;try{localStorage.setItem("idst-la
   function buildSched(){
     const days=document.getElementById("days"),slots=document.getElementById("slots"),tz=tzOf(cc);
     const now=Date.now(),list=[];let t=now;
-    /* 2 Dec 23:45 (Ammar): every working day of the week is always there (Saturday to Thursday at least once) */for(let i=0,W=new Set();i<21&&!["Sat","Sun","Mon","Tue","Wed","Thu"].every(x=>W.has(x));i++){const p=parts(now+i*864e5,HQ);if(p.weekday==="Fri"&&!["2026-12-04"].includes(p.year+"-"+p.month+"-"+p.day))continue;
+    /* 2 Dec 23:45 (Ammar): every working day of the week is always there (Saturday to Thursday at least once) */for(let i=0,W=new Set();i<21&&!["Sat","Sun","Mon","Tue","Wed","Thu"].every(x=>W.has(x));i++){const p=parts(now+i*864e5,HQ);if(p.weekday==="Fri")continue; /* 3 Dec 00:00 (Ammar): no Friday in any booking calendar */
       const y=+p.year,m=+p.month,d=+p.day;
       if(ammanInstant(y,m,d,CLOSE_H-1)+30*60e3<now+3*3600e3)continue;list.push([y,m,d]);W.add(p.weekday)}
     days.innerHTML="";list.forEach(([y,m,d],i)=>{const mid=ammanInstant(y,m,d,12),lp=parts(mid,tz),tp=parts(now,tz);
