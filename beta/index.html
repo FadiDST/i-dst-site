@@ -1109,7 +1109,7 @@ html[lang=ar] .hv5-go{padding:6px 6px 6px 16px}
 .hv5-v.on .hv5-go{visibility:hidden}
 .hv5-m{padding:12px 18px 16px;display:grid;gap:.15rem}
 .hv5-nt{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .7rem}
-.hv5-nt b{font-size:1.05rem;color:var(--ink)}.hv5-nt>span{color:var(--muted);font-size:.9rem;padding-inline-start:.7rem;border-inline-start:1px solid var(--line)}
+.hv5-nt b{font-size:1.24rem;font-weight:800;letter-spacing:-.005em;color:var(--ink)}.hv5-nt>span{color:var(--muted);font-size:.9rem;padding-inline-start:.7rem;border-inline-start:1px solid var(--line)}
 .hv5-m p{margin:.3rem 0 0;color:var(--brand);font-weight:600;font-size:.98rem;line-height:1.4}
 .hv5-v video::cue{font-family:Figtree,system-ui,sans-serif;font-weight:600;font-size:clamp(14px,1.6vw,18px);line-height:1.35;color:#fff;background:rgba(10,20,22,.78)}
 html[data-theme=dark] .hv5-ceo{background:#0F2730;box-shadow:0 0 0 1px #26393F}
@@ -1122,6 +1122,18 @@ html[data-theme=dark] .hv5-ceo{background:#0F2730;box-shadow:0 0 0 1px #26393F}
 @media (max-width:760px){.hv5-tc{left:auto;right:10px;transform:none;bottom:10px;width:calc(100% - 76px);text-align:start}html[dir=rtl] .hv5-tc{right:auto;left:10px}.hv5-tc>span{font-size:12px;line-height:1.5;padding:2px 6px}.hv5-go{padding:5px!important;bottom:10px;inset-inline-start:10px}.hv5-go>span{display:none}.hv5-go i{width:42px;height:42px}.hv5-nt>span{padding-inline-start:0;border:0;flex-basis:100%}}
 </style>
 <style>/* 2 Dec 16:34 Fadi: Careers under Office in the footer */footer .fcols h4.fh2{margin-top:1.6rem}footer .fsoon{color:#9DB0B2}</style>
+<style>/* 2 Dec 16:45 Fadi: only the three What you get columns move. They fade in one by one with the timing and easing of the orange line under the values; the gold check marks draw in. What you buy, the box and Next stay still (the What you buy fade on switching offerings, there since 26 Nov, is off). Only when the script runs, never with reduced motion */
+.px-panel.sw>*,.px-panel.sw .cat,.px-panel.sw .pb{animation:none!important}
+.px-get li:nth-child(1){--gi:0}.px-get li:nth-child(2){--gi:1}.px-get li:nth-child(3){--gi:2}.px-get li:nth-child(4){--gi:3}
+.px-foot.gx .px-get li svg path{stroke-dasharray:21}
+.px-foot.gx:not(.in) .px-get li{opacity:0}
+.px-foot.gx:not(.in) .px-get li svg path{stroke-dashoffset:21}
+.px-foot.gx.in .px-get li{animation:gxin .8s cubic-bezier(.45,.05,.25,1) calc(var(--gi)*420ms + 150ms) backwards}
+.px-foot.gx.in .px-get li svg path{animation:gxck .6s cubic-bezier(.45,.05,.25,1) calc(var(--gi)*420ms + 420ms) backwards}
+@keyframes gxin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes gxck{from{stroke-dashoffset:21}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.px-foot.gx .px-get li{opacity:1!important;animation:none!important}.px-foot.gx .px-get li svg path{stroke-dashoffset:0!important;animation:none!important}}
+</style>
 </head>
 <body><div id="gate"><form onsubmit="return idstGate(event)"><b>i-DST preview</b><small>This site is in private preview.</small><input id="gpw" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" aria-label="Password"><span class="er" id="ger"></span><button>Enter</button></form></div><script>(function(){var lk=document.documentElement.classList.contains("lk");if(!lk){var g=document.getElementById("gate");g&&g.remove();}})();async function idstGate(e){e.preventDefault();var v=document.getElementById("gpw").value;var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));var h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");if(h==="b7e60b19dbf9d2bcb319ba66eec45eb9c67f205f537f36ec18f2896f9febb742"){try{sessionStorage.setItem("idst_ok","1")}catch(_){}document.documentElement.classList.remove("lk");document.getElementById("gate").remove();}else{document.getElementById("ger").textContent="Wrong password.";}return false}</script>
 <header class="nav">
@@ -1989,6 +2001,13 @@ vs.forEach(function(a){var v=a.querySelector('video'),b=a.querySelector('.hv5-go
  v.addEventListener('play',function(){tr(v);vs.forEach(function(o){var w=o.querySelector('video');if(w&&w!==v)w.pause()})});
  v.addEventListener('ended',function(){a.classList.remove('on');v.controls=false;try{v.currentTime=0}catch(e){}v.load()});});
 sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});})();
+</script>
+<script>/* 2 Dec 16:45: the three What you get columns appear one by one when the box scrolls into view, and again each time an offering is opened */
+(function(){if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35});
+[].forEach.call(document.querySelectorAll('.px-foot'),function(f){f.classList.add('gx');io.observe(f);
+ var pn=f.closest('.px-panel');if(!pn)return;
+ new MutationObserver(function(){if(pn.classList.contains('sw')){io.unobserve(f);f.classList.remove('in');void f.offsetWidth;f.classList.add('in')}}).observe(pn,{attributes:true,attributeFilter:['class']});});})();
 </script>
 </body>
 </html>
