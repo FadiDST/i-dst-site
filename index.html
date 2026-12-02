@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(sessionStorage.getItem("idst_ok")!=="1")document.documentElement.classList.add("lk")}catch(e){document.documentElement.classList.add("lk")}</script><style>html.lk body>*:not(#gate){display:none!important}#gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#0D1A1E;font-family:Figtree,system-ui,sans-serif}#gate form{background:#14252B;border:1px solid #26393F;padding:28px 26px;width:min(340px,88vw);display:grid;gap:12px;color:#E6EEED}#gate b{font-size:1.15rem}#gate input{font:inherit;padding:11px 12px;border:1px solid #26393F;background:#0D1A1E;color:#E6EEED;border-radius:4px}#gate button{font:inherit;font-weight:700;padding:11px;border:0;border-radius:4px;background:#24617A;color:#fff;cursor:pointer}#gate small{color:#9DB0B2}#gate .er{color:#EE9C68;min-height:1em}</style>
+
 <script>
 (function(){var r=document.documentElement,k="idst-theme",mem=null;
 function get(){try{return localStorage.getItem(k)}catch(e){return mem}}
@@ -1135,7 +1135,7 @@ html[data-theme=dark] .hv5-ceo{background:#0F2730;box-shadow:0 0 0 1px #26393F}
 @media (prefers-reduced-motion:reduce){.px-foot.gx .px-get li{opacity:1!important;animation:none!important}.px-foot.gx .px-get li svg path{stroke-dashoffset:0!important;animation:none!important}}
 </style>
 </head>
-<body><div id="gate"><form onsubmit="return idstGate(event)"><b>i-DST preview</b><small>This site is in private preview.</small><input id="gpw" type="password" inputmode="numeric" autocomplete="off" placeholder="Password" aria-label="Password"><span class="er" id="ger"></span><button>Enter</button></form></div><script>(function(){var lk=document.documentElement.classList.contains("lk");if(!lk){var g=document.getElementById("gate");g&&g.remove();}})();async function idstGate(e){e.preventDefault();var v=document.getElementById("gpw").value;var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));var h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");if(h==="b7e60b19dbf9d2bcb319ba66eec45eb9c67f205f537f36ec18f2896f9febb742"){try{sessionStorage.setItem("idst_ok","1")}catch(_){}document.documentElement.classList.remove("lk");document.getElementById("gate").remove();}else{document.getElementById("ger").textContent="Wrong password.";}return false}</script>
+<body>
 <header class="nav">
   <div class="wrap topbar" dir="ltr">
     <a class="logo" href="#top" aria-label="Intelligent Distribution home">
