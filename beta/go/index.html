@@ -821,7 +821,7 @@ const ammanParts=t=>Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone
 const ammanMidnight=t=>{const p=ammanParts(t);return Date.parse(p.year+'-'+p.month+'-'+p.day+'T00:00:00+03:00')};
 const minLead=()=>Date.now()+3*36e5; // customers book at least 3 hours ahead
 function buildDays(){DAYS=[];const s=MODE==='expo'?Date.parse('2026-12-12T00:00:00+03:00'):ammanMidnight(Date.now());
- for(let i=0;DAYS.length<6&&i<21;i++){const d0=s+i*864e5;if(new Date(d0+3*36e5).getUTCDay()===5)continue;if(d0+(LAST_H*60+50)*6e4<minLead())continue;DAYS.push(d0)}}
+ for(let i=0;DAYS.length<6&&i<21;i++){const d0=s+i*864e5;if(new Date(d0+3*36e5).getUTCDay()===5&&!['2026-12-04'].includes(new Date(d0+3*36e5).toISOString().slice(0,10)))continue;if(d0+(LAST_H*60+50)*6e4<minLead())continue;DAYS.push(d0)}}
 let TZ=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'Asia/Amman';
 let DAY=null,HR=null,MIN=null; // HR,MIN are Amman clock values
 const loc=()=>L==='ar'?'ar-u-nu-latn':'en-GB';
@@ -916,7 +916,8 @@ function render(){
  fillSelects();placeholders();applyMode();if($('betanote'))$('betanote').innerHTML=t('beta')+'<button type=button class=bnx aria-label=Hide>&times;</button>';sizeTk();if(typeof waSync==='function')waSync();if(BZ)bzShow(BZ.k,BZ.msg);if(document.fonts)document.fonts.ready.then(()=>sizeTk());setTimeout(sizeTk,400);
  $('plink').href='/privacy.html'+(L==='ar'?'?lang=ar':'');
 }
-const OPEN=()=>{const p=ammanParts(Date.now());return p.weekday!=='Fri'&&+p.hour>=9&&+p.hour<18};
+const OPEN_DATES=['2026-12-04']; // 2 Dec (Fadi): open this Friday only, after Thursday's launch email
+const OPEN=()=>{const p=ammanParts(Date.now());return (p.weekday!=='Fri'||OPEN_DATES.includes(p.year+'-'+p.month+'-'+p.day))&&+p.hour>=9&&+p.hour<18};
 function syncWaves(){requestAnimationFrame(()=>{try{document.getAnimations().forEach(a=>{if(['wvG','wvO','glG','glO','wvGL','wvOL','glG2','glO2','phs','phg'].includes(a.animationName))a.startTime=-(performance.timeOrigin%2000)})}catch(e){}})}
 function cityOf(){let c=TZ.split('/').pop().replace(/_/g,' ');if(L==='ar'&&CITY_AR[c])c=CITY_AR[c];return c}
 function drawStrip(ex,inh,open){const p=ammanParts(Date.now()),a=Date.parse(p.year+'-'+p.month+'-'+p.day+'T09:00:00+03:00'),b=a+9*36e5;
