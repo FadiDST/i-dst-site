@@ -193,6 +193,9 @@ body.emb .card{box-shadow:none;border:0;border-radius:0;padding:0;background:tra
 .who{display:flex;align-items:center;gap:.7rem;flex:1 1 220px;min-width:0}
 .av{position:relative;width:46px;height:46px;flex:none}
 .av>svg{width:46px;height:46px;border-radius:50%;display:block}
+/* 2 Dec: engineer picture v2, crisp edge on dark cards */
+[data-theme="dark"] .av>svg{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+
 .av .on{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#2E8B62;border:2.5px solid var(--surface);animation:onb 1.4s ease-in-out infinite}
 .av .on.off{display:none}
 .av .away{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:#E0A526;border:2.5px solid var(--surface);display:none;place-items:center}
