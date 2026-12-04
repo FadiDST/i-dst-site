@@ -1179,12 +1179,16 @@ html .mmbar,html.dark .mmbar,.mmbar{background:transparent!important} /* 20:44 F
 </style>
 <style id="fsoc-css">footer .fbrand{flex-wrap:wrap;row-gap:18px}.fsoc{flex-basis:100%;display:flex;gap:20px;align-items:center}.fsoc a{line-height:0;color:#9DB0B2;transition:color .15s}.fsoc a:hover,.fsoc a:focus-visible{color:#E9925A}</style><style id="fcareers-align">/* 4 Dec 00:24 Fadi: Careers lines up with the rows on the left */@media (min-width:761px){footer .fcols h4.fh2{margin-top:.65rem;margin-bottom:calc(.7rem - 1.5px)}html[dir=rtl] footer .fcols h4.fh2{margin-top:calc(.65rem - 2px)}}</style><style id="pm4dec">
 /* 4 Dec (Fadi, product review): mobile header, partner link, values, team numbers, offer cards; desktop hero fits one screen */
-/* 1. Partner link: no longer above the hero on phones and tablets; it sits under the hero buttons. same orange as before (Fadi 14:04: no colour changes) */
+/* 1. Partner link: no longer above the hero on phones and tablets; it sits under the hero buttons. "Machine builder?" in brand blue, "Become a partner" in orange (Fadi 14:11) */
 .mmbar{display:none!important}
 .mmhero{display:none;margin:.2rem 0 0;font-size:1rem;font-weight:700}
 .mmhero a{text-decoration:none}
-.mmhero a{color:#E9925A}
-.mmhero .m2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.mmhero .m1{color:var(--brand,#24617A)}
+.mmhero .m2{color:#E9925A;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+html[data-theme=dark] .mmhero .m1{color:#8FC5D8}
+html[data-theme=dark] .mmhero .m2{color:#EE9C68}
+.topbar .mmtop .m1{color:var(--brand,#24617A)!important}
+html[data-theme=dark] .topbar .mmtop .m1{color:#8FC5D8!important}
 @media (max-width:1180px){.mmhero{display:block}}
 /* 2. Header buttons on phones: all on the right, a thin divider between language/location and the contact buttons */
 @media (max-width:760px){
