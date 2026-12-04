@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الوظائف · i-DST</title><meta name="description" content="تبيع i-DST آلات التغليف وتركّبها وتصونها للمصانع في الشرق الأوسط وشمال أفريقيا. نحن شركة ناشئة، ونوظّف حين تأتي الطلبيات. قدّم الآن. وحين تُفتح وظيفة، نبدأ بمن قدّموا مسبقًا."><link rel="icon" href="/brand/favicon.svg"><link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F6F5,#0D1A1E);--card:light-dark(#fff,#14252B);--ink:light-dark(#17282B,#E6EEF0);--muted:light-dark(#5A6B6D,#9FB3B7);--brand:light-dark(#24617A,#73B8D3);--line:light-dark(#D9E2DF,#2A3D43);--warm:#E9925A;--field:light-dark(#fff,#0F1F24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:#12313C;color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header a{color:#B6CBCF;font-weight:600;text-decoration:none;font-size:.92rem}header a:hover{color:#fff}
+main{max-width:920px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 64px}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--warm);margin-bottom:10px}
+[dir=rtl] .eyebrow{letter-spacing:0}
+h1{font-size:clamp(34px,5.5vw,56px);line-height:1.05;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+.lede{font-size:clamp(17px,1.9vw,20px);color:var(--muted);max-width:62ch;margin:0}
+h2{font-size:clamp(22px,2.6vw,28px);margin:56px 0 16px;line-height:1.2}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.role h3{margin:0 0 8px;font-size:1.15rem}.role p{margin:0 0 12px}
+.role dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.95rem}
+.role dt{font-weight:700;color:var(--muted)}.role dd{margin:0}
+.more{margin:14px 0 0;color:var(--muted)}.more a{color:var(--brand);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 22px}
+.list h2{margin:16px 0 4px;font-size:1.15rem}
+.list ul{list-style:none;margin:0;padding:0}.list li{padding:11px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0}
+.list li::before{content:"";display:inline-block;width:14px;height:3px;background:var(--warm);vertical-align:middle;margin-inline-end:10px;border-radius:2px}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fl{display:flex;flex-direction:column;gap:6px;align-self:start}.full{grid-column:1/-1}
+label{font-weight:600;font-size:.95rem}.hint{font-size:.85rem;color:var(--muted);font-weight:400}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:transparent}
+[dir=rtl] input[type=tel],[dir=rtl] #linkedin,[dir=rtl] input[type=email]{direction:ltr;text-align:right}
+.tick{display:flex;gap:10px;align-items:flex-start;font-weight:400}.tick input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:#24617A}
+.tick a{color:var(--brand)}
+.dont{font-size:.9rem;color:var(--muted);margin:0}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
+button{font:inherit;font-weight:700;background:var(--warm);color:#17282B;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;justify-self:start}
+button:hover{filter:brightness(1.05)}button[disabled]{opacity:.6;cursor:wait}
+.msg{grid-column:1/-1;margin:0;font-weight:600}.msg.err{color:#B4483C}
+.done{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;font-size:1.1rem}
+.done p{margin:0 0 8px}.done .big{font-size:1.4rem;font-weight:700}
+details{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 22px}
+summary{cursor:pointer;font-weight:700}details p{max-width:72ch;font-size:.95rem}
+footer{border-top:1px solid var(--line);padding:18px max(5vw,16px);color:var(--muted);font-size:.86rem;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--muted)}
+@media(max-width:720px){.roles,.two,form{grid-template-columns:1fr}}
+</style><script src="/brand/brand.js"></script></head><body>
+<header><a href="/" aria-label="i-DST"><idst-logo tone="dark" style="--idst-logo-h:32px"></idst-logo></a><a href="index.html" lang="en" style="margin-inline-start:auto">English</a><a href="../">العودة إلى الموقع</a></header>
+<main>
+<span class="eyebrow">الوظائف</span>
+<h1>نوظّف أخصائيي مبيعات وصيانة.</h1>
+<p class="lede">تبيع i-DST آلات التغليف وتركّبها وتصونها للمصانع في الشرق الأوسط وشمال أفريقيا. نحن شركة ناشئة، ونوظّف حين تأتي الطلبيات. قدّم الآن. وحين تُفتح وظيفة، نبدأ بمن قدّموا مسبقًا.</p>
+<h2>وظيفتان.</h2>
+<div class="roles"><article class="role"><h3>أخصائي تطوير أعمال</h3><p>ابحث عن المصانع التي تحتاج إلى آلة. افهم ما تنتجه قبل أن تتحدث عمّا نبيعه. وأدخِل مهندسينا في الوقت المناسب.</p><dl><dt>أنت</dt><dd>تعرف مصانع بلدك. تتقن العربية والإنجليزية. لديك خبرة في مبيعات التغليف أو المبيعات الصناعية.</dd><dt>الأجر</dt><dd>راتب أساسي مع عمولة.</dd></dl></article><article class="role"><h3>أخصائي صيانة</h3><p>ركّب آلات التغليف وشغّلها وصُنها: البليستر والتشكيل الحراري والتصفيح ولب الورق المقولب. حدّد العطل، أصلحه، ودرّب المشغّلين.</p><dl><dt>أنت</dt><dd>خبرة عملية على آلات التغليف أو ما يشبهها. تقرأ المخططات الكهربائية والميكانيكية. مستعد للسفر في المنطقة.</dd><dt>الأجر</dt><dd>نتفق على الأجر في المكالمة الأولى.</dd></dl></article></div>
+<p class="more"><a href="#apply-h">لديك مهارة لم نذكرها؟ قدّم على أي حال وأخبرنا بها.</a></p>
+<div class="two" style="margin-top:40px"><section class="list"><h2>ما نتوقعه منك.</h2><ul><li>كن صادقًا. إن كان هناك خطأ، فقل ذلك مبكرًا.</li><li>خط إنتاج العميل أولًا.</li><li>أكمل ما تبدأه.</li><li>أنجزه بإتقان، ثم راجعه.</li><li>تحرّك بسرعة حين يلزم.</li><li>استخدم الذكاء الاصطناعي كل يوم.</li></ul></section><section class="list"><h2>ما تتوقعه منا.</h2><ul><li>إجابات واضحة. تعرف دائمًا موقعك.</li><li>يقرأ شخصٌ طلبك، لا برنامج فرز.</li><li>نُبلغك بقرارنا خلال 6 أشهر. وفي بنك المواهب، نتصل بك حين تُفتح وظيفتك.</li></ul></section></div>
+<h2 id="apply-h">قدّم الآن. يستغرق الأمر خمس دقائق.</h2>
+<form id="apply" novalidate>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="fl"><label for="name">الاسم الكامل</label><input id="name" name="name" required autocomplete="name" maxlength="80"></div>
+<div class="fl"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="120"></div>
+<div class="fl"><label for="mobile">رقم الهاتف المحمول (واتساب)</label><input id="mobile" name="mobile" type="tel" required autocomplete="tel" inputmode="tel" pattern="[+0][0-9 ()-]{7,20}" maxlength="24"><span class="hint">مع رمز الدولة، مثل <bdi dir="ltr">+962 7...</bdi></span></div>
+<div class="fl"><label for="country">الدولة</label><select id="country" name="country" required><option value="">اختر</option><option value="Morocco">المغرب</option><option value="Algeria">الجزائر</option><option value="Tunisia">تونس</option><option value="Libya">ليبيا</option><option value="Egypt">مصر</option><option value="Jordan">الأردن</option><option value="Lebanon">لبنان</option><option value="Syria">سوريا</option><option value="Iraq">العراق</option><option value="Turkey">تركيا</option><option value="Saudi Arabia">السعودية</option><option value="Kuwait">الكويت</option><option value="UAE">الإمارات</option><option value="Bahrain">البحرين</option><option value="Qatar">قطر</option><option value="Oman">عُمان</option><option value="Other">دولة أخرى</option></select></div>
+<div class="fl"><label for="city">المدينة</label><input id="city" name="city" autocomplete="address-level2" maxlength="60"></div>
+<div class="fl"><label for="role">الوظيفة</label><select id="role" name="role" required><option value="">اختر</option><option value="bd">تطوير الأعمال</option><option value="maintenance">الصيانة</option><option value="other">شيء آخر</option></select></div>
+<div class="fl full"><label for="linkedin">ملفك على LinkedIn</label><input id="linkedin" name="linkedin" type="text" inputmode="url" autocapitalize="off" spellcheck="false" required placeholder="https://www.linkedin.com/in/..." maxlength="300"><span class="hint">الصق الرابط. لا تملك حسابًا على LinkedIn؟ الصق رابط سيرتك الذاتية.</span></div>
+<div class="fl full"><label for="why">لماذا تريد العمل معنا؟</label><textarea id="why" name="why" required minlength="10" maxlength="2500" placeholder="بكلماتك أنت."></textarea></div>
+<div class="fl full"><label for="expect">ماذا تتوقع منا؟</label><textarea id="expect" name="expect" required minlength="5" maxlength="2500" placeholder="الأجر، التطور، التدريب، أي شيء. كن محددًا."></textarea></div>
+<p class="dont full">لا ترسل الهوية أو جواز السفر أو صورًا شخصية، ولا أي تفاصيل عن صحتك أو دينك أو عائلتك. لا نحتاج إليها.</p>
+<label class="tick full"><input type="checkbox" name="consent" value="1" required><span>قرأت <a href="#privacy">إشعار الخصوصية للمتقدمين</a>.</span></label>
+<label class="tick full"><input type="checkbox" name="pool" value="1"><span>احتفظوا بطلبي في بنك المواهب لمدة تصل إلى 24 شهرًا وتواصلوا معي عند توفر وظيفة مناسبة.</span></label>
+<button type="submit" data-sending="جارٍ الإرسال...">أرسل الطلب</button>
+<p id="msg" class="msg" role="status" data-err="حدث خطأ. يُرجى المحاولة مرة أخرى، أو مراسلتنا على privacy@i-dst.com."></p>
+</form>
+<div id="done" class="done" hidden><p class="big">وصلنا طلبك. يقرأ شخصٌ كل طلب، ونُبلغك بقرارنا خلال 6 أشهر.</p><p id="okPool" hidden>أنت الآن في بنك المواهب. حين تُفتح وظيفتك، نتصل بك.</p></div>
+<details id="privacy"><summary>إشعار الخصوصية للمتقدمين للعمل</summary><p>الإصدار 1.0، 4 ديسمبر 2026.</p><p><strong>من نحن.</strong> Intelligent Distribution (i-DST)، عمّان، الأردن. تسجيل الشركة في الأردن قيد الإنجاز. للتواصل بخصوص بياناتك: privacy@i-dst.com</p><p><strong>ما نجمعه.</strong> ما تُدخله في النموذج: الاسم، البريد الإلكتروني، رقم الهاتف المحمول، الدولة، المدينة، الوظيفة، رابط ملفك على LinkedIn أو سيرتك الذاتية، وإجاباتك عن سؤالينا. يُرجى عدم إرسال نسخ من الهوية أو جواز السفر، أو أي تفاصيل عن صحتك أو دينك أو عائلتك؛ فنحن لا نحتاج إليها.</p><p><strong>لماذا.</strong> لتقييم طلبك والتحدث معك عن الوظيفة. وإذا وضعت علامة في مربع بنك المواهب، فللتواصل معك أيضًا عند توفر وظيفة تناسبك.</p><p><strong>الأساس القانوني.</strong> الخطوات التي تطلبها منا قبل عقد محتمل. وموافقتك بالنسبة لبنك المواهب.</p><p><strong>من يطّلع عليه.</strong> فقط الأشخاص الذين يتخذون قرارات التوظيف في i-DST. يساعد مساعدٌ يعمل بالذكاء الاصطناعي (Claude من شركة Anthropic) فريقنا في تلخيص الطلبات. ويقرأ شخصٌ كل طلب ويتخذ كل قرار.</p><p><strong>أين نحفظه.</strong> تستقبل Twilio النموذج وتنقله إلى Google Workspace، أي بريدنا وملفاتنا، حيث نحفظه. وتعالج Anthropic الملخصات. تعمل هذه الجهات وفق تعليماتنا وشروط معالجة البيانات الخاصة بها، وغالبًا في الولايات المتحدة.</p><p><strong>مدة الحفظ.</strong> نُبلغك بقرارنا خلال 6 أشهر من تقديم طلبك. وإذا لم يقع الاختيار عليك، نحذف طلبك بعد 6 أشهر من إبلاغك بالقرار. وإذا انضممت إلى بنك المواهب، نحتفظ به لمدة 24 شهرًا من آخر تواصل بيننا، ثم نسألك إن كنت ترغب في البقاء فيه. ويمكنك أن تطلب منا حذفه قبل ذلك في أي وقت.</p><p><strong>حقوقك.</strong> يحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها أو الحصول على نسخة منها، وسحب موافقتك، والاعتراض. راسلنا على privacy@i-dst.com ونرد خلال 30 يومًا. ويمكنك أيضًا تقديم شكوى إلى جهة حماية البيانات: في الأردن، مجلس حماية البيانات الشخصية في وزارة الاقتصاد الرقمي والريادة.</p><p><strong>العمر.</strong> يجب أن يكون عمرك 18 عامًا أو أكثر للتقدم.</p></details>
+</main>
+<footer><span>Intelligent Distribution (i-DST) · عمّان، الأردن · يقودها مهندسون، ويسرّعها الذكاء الاصطناعي.</span><span><a href="../privacy-ar.html">سياسة الخصوصية</a> · <a href="../cookies-ar.html">ملفات تعريف الارتباط والتخزين</a> · <a href="../terms-ar.html">شروط الاستخدام</a></span></footer>
+<script>
+(function(){
+var f=document.getElementById('apply'),m=document.getElementById('msg'),b=f.querySelector('button'),L=document.documentElement.lang;
+var beta=/^\/beta(\/|$)/.test(location.pathname),U='https://idst-lead-5200-'+(beta?'beta':'prod')+'.twil.io/apply';
+document.querySelectorAll('a[href="#privacy"]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('privacy').open=true})});
+f.addEventListener('submit',function(e){e.preventDefault();m.textContent='';m.className='msg';
+ var li=f.elements.linkedin;li.value=li.value.trim();if(li.value&&!/^https?:\/\//i.test(li.value))li.value='https://'+li.value.replace(/^\/+/,'');
+ if(!f.reportValidity())return;
+ var d=new URLSearchParams(new FormData(f));d.set('lang',L);d.set('page','careers v1.3');
+ try{var q=new URLSearchParams(location.search);d.set('src',q.get('src')||q.get('utm_source')||'')}catch(x){}
+ b.disabled=true;var t=b.textContent;b.textContent=b.dataset.sending;
+ fetch(U,{method:'POST',body:d}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
+   if(x.ok&&x.j.ok){var o=document.getElementById('done');o.hidden=false;document.getElementById('okPool').hidden=!x.j.pool;f.hidden=true;o.scrollIntoView({behavior:'smooth',block:'center'})}
+   else{m.textContent=(x.j&&x.j.error)||m.dataset.err;m.className='msg err';b.disabled=false;b.textContent=t}
+ }).catch(function(){m.textContent=m.dataset.err;m.className='msg err';b.disabled=false;b.textContent=t});
+});
+})();
+</script><!--idst-hit--><script>(function(){try{var L=location,b=/^\/beta(\/|$)/.test(L.pathname),u='https://idst-lead-5200-'+(b?'beta':'prod')+'.twil.io/hit',q=new URLSearchParams(L.search);function s(e){var d=new URLSearchParams({e:e,h:L.hostname,p:L.pathname,r:document.referrer||'',s:q.get('utm_source')||q.get('src')||'',tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),l:navigator.language||'',m:(window.matchMedia&&matchMedia('(max-width:760px)').matches)?'1':'0'});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:'POST',body:d,keepalive:true})}if(window.self===window.top)s('view');document.addEventListener('click',function(v){var a=v.target&&v.target.closest&&v.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'',e=/^tel:/i.test(h)?'call':/wa\.me|whatsapp/i.test(h)?'wa':/^mailto:/i.test(h)?'mail':'';if(e)s(e)},true)}catch(x){}})();</script><!--/idst-hit--></body></html>
