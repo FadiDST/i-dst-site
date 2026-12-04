@@ -1177,7 +1177,51 @@ html .mmbar,html.dark .mmbar,.mmbar{background:transparent!important} /* 20:44 F
  .hv5-hl{width:72px;height:auto;flex:none}
 }
 </style>
-<style id="fsoc-css">footer .fbrand{flex-wrap:wrap;row-gap:18px}.fsoc{flex-basis:100%;display:flex;gap:20px;align-items:center}.fsoc a{line-height:0;color:#9DB0B2;transition:color .15s}.fsoc a:hover,.fsoc a:focus-visible{color:#E9925A}</style><style id="fcareers-align">/* 4 Dec 00:24 Fadi: Careers lines up with the rows on the left */@media (min-width:761px){footer .fcols h4.fh2{margin-top:.65rem;margin-bottom:calc(.7rem - 1.5px)}html[dir=rtl] footer .fcols h4.fh2{margin-top:calc(.65rem - 2px)}}</style></head>
+<style id="fsoc-css">footer .fbrand{flex-wrap:wrap;row-gap:18px}.fsoc{flex-basis:100%;display:flex;gap:20px;align-items:center}.fsoc a{line-height:0;color:#9DB0B2;transition:color .15s}.fsoc a:hover,.fsoc a:focus-visible{color:#E9925A}</style><style id="fcareers-align">/* 4 Dec 00:24 Fadi: Careers lines up with the rows on the left */@media (min-width:761px){footer .fcols h4.fh2{margin-top:.65rem;margin-bottom:calc(.7rem - 1.5px)}html[dir=rtl] footer .fcols h4.fh2{margin-top:calc(.65rem - 2px)}}</style><style id="pm4dec">
+/* 4 Dec (Fadi, product review): mobile header, partner link, values, team numbers, offer cards; desktop hero fits one screen */
+/* 1. Partner link: no longer above the hero on phones and tablets; it sits under the hero buttons. "Machine builder?" in brand blue, "Become a partner" in orange (Fadi 14:11) */
+.mmbar{display:none!important}
+.mmhero{display:none;margin:.2rem 0 0;font-size:1rem;font-weight:700}
+.mmhero a{text-decoration:none}
+.mmhero .m1{color:var(--brand,#24617A)}
+.mmhero .m2{color:#E9925A;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+html[data-theme=dark] .mmhero .m1{color:#8FC5D8}
+html[data-theme=dark] .mmhero .m2{color:#EE9C68}
+.topbar .mmtop .m1{color:var(--brand,#24617A)!important}
+html[data-theme=dark] .topbar .mmtop .m1{color:#8FC5D8!important}
+@media (max-width:1180px){.mmhero{display:block}}
+/* 4. Values on phones: one format for all six, number on the left, words on the right; Integrity stays first and a little larger */
+@media (max-width:640px){
+ #values .vint{grid-template-columns:2.6rem minmax(0,1fr)!important;align-items:start!important;gap:.85rem!important;padding:18px 0 14px!important}
+ #values .vin{font-size:1.6rem;line-height:1.1}
+ #values .vint .vih{display:block}
+ #values .vint .vih h4{font-size:1.3rem;line-height:1.2;margin:0 0 .3rem}
+ #values .vint .vih p{font-size:1rem!important;line-height:1.45}
+ #values .vb5 li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:.85rem;align-items:start;padding-top:14px}
+ #values .vb5 .vn5{grid-row:1 / span 2;font-size:1.6rem;line-height:1.1;margin:0}
+ #values .vb5 h4{font-size:1.12rem;margin:0 0 .25rem}
+ #values .vb5 p{grid-column:2}
+}
+/* 5. Team numbers on phones: compact two-by-two tiles, number and unit on one line */
+@media (max-width:640px){
+ html body #team .stats{gap:.55rem!important;grid-auto-rows:1fr!important;margin-top:16px!important}
+ html body #team .stat{padding:10px 10px!important;gap:.15rem!important;border-radius:12px!important}
+ html body #team .stat .n{flex-direction:row!important;align-items:baseline!important;gap:.3rem!important}
+ html body #team .stat b{font-size:1.7rem!important}
+ html body #team .stat em{font-size:.9rem!important}
+ html body #team .stat span{font-size:.78rem!important;line-height:1.3}
+}
+/* 7. Desktop hero on shorter laptop screens (up to 960 px high): everything above the fold */
+@media (min-width:961px) and (max-height:960px){
+ .hero{padding-block:20px 28px!important}
+ .hero-grid:has(.hvwrap) .hero-copy{padding-top:.4rem!important;gap:.95rem!important}
+ .hero h1.h1s{font-size:clamp(2rem,3.1vw,2.7rem)}
+ .hero .lead{font-size:1.02rem;line-height:1.5}
+ .hero4{margin-top:clamp(12px,1.6vw,22px)!important}
+ .hvcard{padding:14px 18px!important}
+}
+</style>
+</head>
 <body>
 <header class="nav">
   <div class="wrap topbar" dir="ltr">
@@ -1233,6 +1277,7 @@ html .mmbar,html.dark .mmbar,.mmbar{background:transparent!important} /* 20:44 F
         <a class="btn btn-primary" href="#book"><svg class="phi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call an engineer</a>
         <a class="btn btn-line" href="#supply">What we offer</a>
       </div>
+      <p class="mmhero"><a href="/builders/"><span class="m1" dir="auto">Machine builder?</span> <span class="m2" dir="auto">Become a partner</span></a></p>
     </div>
 
     <div class="hvwrap" id="book"><div class="hvcard"><iframe id="hvFrame" title="Book a call with an engineer" scrolling="no"></iframe></div></div><aside class="expo-home" id="expoHome" hidden aria-label="interpack MEA" data-noi18n><span class="live"><i></i><span class="l-en">Our team is at the exhibition this week</span><span class="l-ar" lang="ar">فريقنا في المعرض هذا الأسبوع</span></span><h2><span class="l-en">interpack MEA, Cairo 🇪🇬</span><span class="l-ar" lang="ar">interpack MEA، القاهرة 🇪🇬</span></h2><figure class="venue"><div class="vid"><video autoplay muted loop playsinline preload="metadata" poster="/assets/venue.jpg" aria-label="interpack MEA video"><source src="https://mea.interpack.com/assets/videos/interpack-mea-international-trade-exhibition.webm" type="video/webm"></video><a class="cr" href="https://mea.interpack.com/" target="_blank" rel="noopener"><span class="l-en">Video: interpack MEA</span><span class="l-ar" lang="ar">فيديو: interpack MEA</span></a></div><figcaption><b><span class="l-en">Egypt International Exhibition Center</span><span class="l-ar" lang="ar">مركز مصر للمعارض الدولية</span></b><span><span class="l-en">New Cairo · 10 AM to 6 PM</span><span class="l-ar" lang="ar">القاهرة الجديدة · من 10 صباحًا حتى 6 مساءً</span></span><span><span class="l-en">Find us walking the halls in i-DST shirts.</span><span class="l-ar" lang="ar">ستجدنا في أروقة المعرض بقمصان i-DST.</span></span></figcaption></figure><p><span class="l-en">7 to 10 December. Book your call for the week after. An engineer calls you at the time you pick.</span><span class="l-ar" lang="ar">من 7 إلى 10 ديسمبر. احجز مكالمتك للأسبوع التالي. يتصل بك مهندس في الوقت الذي تختاره.</span></p><p class="tag"><span class="l-en">Led by engineers. <b>Accelerated by AI.</b></span><span class="l-ar" lang="ar">يقودها مهندسون، <b>ويسرّعها الذكاء الاصطناعي.</b></span></p></aside><div class="callcard" id="callme" hidden style="display:none" aria-live="polite">
@@ -1749,7 +1794,7 @@ function sync(w){try{w.postMessage({hv:'theme',t:thm()},'*');w.postMessage({hv:'
 var cc='';try{cc=localStorage.getItem('idst-country')||''}catch(e){}
 /* 2 Dec 17:10: keep the campaign tag from the page address (e.g. Hamer's launch email ?src=hamer&cmp=launch) on bookings made on the home page */
 var QP=new URLSearchParams(location.search),PS=(QP.get('src')||'').replace(/[^\w-]/g,'').slice(0,30),PC=(QP.get('cmp')||'').replace(/[^\w-]/g,'').slice(0,40),TAG=PC?'&cmp='+PC:'';
-f.src=base+'?v=1795595074&embed=1&src='+(PS||'website')+TAG+'&lang='+lang()+'&theme='+thm()+(cc&&cc!=='XX'?'&cc='+cc:'');
+f.src=base+'?v=1795595074&embed=1&src='+(PS||'website')+TAG+'&lang='+lang()+'&theme='+thm()+(cc&&cc!=='XX'?'&cc='+cc:'')+((innerWidth>=961&&innerHeight<=960)?'&dense=1':'');
 var g=document.getElementById('hvCta'),pvk='';if(g)g.src=base+'?v=1795595074&embed=1&part=cta&src='+(PS||'website-bottom')+TAG+'&lang='+lang()+'&theme=dark'+(cc&&cc!=='XX'?'&cc='+cc:'');
 window.addEventListener('message',function(e){if(!g||e.source!==g.contentWindow)return;var d=e.data||{};if(!seenG){seenG=true;try{g.contentWindow.postMessage({hv:'theme',t:'dark'},'*');g.contentWindow.postMessage({hv:'lang',l:lang()},'*')}catch(x){}}if(d.hv==='h'&&d.h>40)g.style.height=d.h+'px';
  if(d.hv==='mode'&&pvk){try{g.contentWindow.postMessage({hv:'pv',k:pvk},'*')}catch(x){}}
@@ -2053,5 +2098,10 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
  var pn=f.closest('.px-panel');if(!pn)return;
  new MutationObserver(function(){if(pn.classList.contains('sw')){io.unobserve(f);f.classList.remove('in');void f.offsetWidth;f.classList.add('in')}}).observe(pn,{attributes:true,attributeFilter:['class']});});})();
 </script>
-<!--idst-hit--><script>(function(){try{var L=location,b=/^\/beta(\/|$)/.test(L.pathname),u='https://idst-lead-5200-'+(b?'beta':'prod')+'.twil.io/hit',q=new URLSearchParams(L.search);function s(e){var d=new URLSearchParams({e:e,h:L.hostname,p:L.pathname,r:document.referrer||'',s:q.get('utm_source')||q.get('src')||'',tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),l:navigator.language||'',m:(window.matchMedia&&matchMedia('(max-width:760px)').matches)?'1':'0'});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:'POST',body:d,keepalive:true})}if(window.self===window.top)s('view');document.addEventListener('click',function(v){var a=v.target&&v.target.closest&&v.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'',e=/^tel:/i.test(h)?'call':/wa\.me|whatsapp/i.test(h)?'wa':/^mailto:/i.test(h)?'mail':'';if(e)s(e)},true)}catch(x){}})();</script><!--/idst-hit--></body>
+<!--idst-hit--><script>(function(){try{var L=location,b=/^\/beta(\/|$)/.test(L.pathname),u='https://idst-lead-5200-'+(b?'beta':'prod')+'.twil.io/hit',q=new URLSearchParams(L.search);function s(e){var d=new URLSearchParams({e:e,h:L.hostname,p:L.pathname,r:document.referrer||'',s:q.get('utm_source')||q.get('src')||'',tz:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),l:navigator.language||'',m:(window.matchMedia&&matchMedia('(max-width:760px)').matches)?'1':'0'});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:'POST',body:d,keepalive:true})}if(window.self===window.top)s('view');document.addEventListener('click',function(v){var a=v.target&&v.target.closest&&v.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'',e=/^tel:/i.test(h)?'call':/wa\.me|whatsapp/i.test(h)?'wa':/^mailto:/i.test(h)?'mail':'';if(e)s(e)},true)}catch(x){}})();</script><!--/idst-hit--><script id="pm4decjs">/* 4 Dec (Fadi, product review): on phones the four offer cards start closed so it is clear they open */
+(function(){function shut(){try{if(!matchMedia('(max-width:640px)').matches||/^#(supply|maintenance|o\d)/.test(location.hash))return;
+var px=document.querySelector('#supply .px');if(!px)return;px.querySelectorAll('.px-g').forEach(function(g){g.classList.remove('open');var t=g.querySelector('[role=tab]');if(t)t.setAttribute('aria-selected','false')});
+px.querySelectorAll('.px-panel').forEach(function(p){p.hidden=true;p.style.height=p.style.overflow=p.style.transition=''});px.dataset.sel=''}catch(e){}}
+if(document.readyState==='complete')setTimeout(shut,0);else addEventListener('load',function(){setTimeout(shut,0)})})();</script>
+</body>
 </html>
