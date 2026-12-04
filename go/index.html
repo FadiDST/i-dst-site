@@ -682,6 +682,21 @@ html[dir=rtl] body.cta .nownote .xm::after{left:auto;right:-5px;transform:scaleX
 .go#bnow>*{align-self:center}
 .go#bnow .t59{justify-content:center}
 </style>
+<script>if(/[?&]dense=1(&|$)/.test(location.search))document.documentElement.classList.add('dense')</script>
+<style id="dense4dec">
+/* 4 Dec (Fadi, product review): on shorter laptop screens the website passes dense=1 so the whole booking card fits above the fold. Phones and /go itself are unchanged */
+html.dense body.emb .card{gap:.62rem}
+html.dense .strip{padding:.5rem 0!important}
+html.dense .who .av,html.dense .who .av>svg{width:44px!important;height:44px!important}
+html.dense .row2{gap:.6rem}
+html.dense .fld:has(#name)>label,html.dense .fld:has(#company)>label,html.dense .fld:has(#email)>label,html.dense .cfld>label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;min-height:0!important}
+html.dense .fld>label,html.dense .phead{min-height:18px}
+html.dense .fld input,html.dense .fld .csel{padding-block:.5rem!important;min-height:0!important}
+html.dense body .acts .go.go{min-height:2.9rem!important;padding-block:.45rem!important}
+html.dense .warow{margin-top:.1rem!important}
+html.dense .warow .wl{padding:.5rem 1rem!important}
+html.dense .fine{line-height:1.3}
+</style>
 </head>
 <body class="ex">
 <header><div class="bar">
