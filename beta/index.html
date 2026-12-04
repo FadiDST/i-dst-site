@@ -1190,19 +1190,6 @@ html[data-theme=dark] .mmhero .m2{color:#EE9C68}
 .topbar .mmtop .m1{color:var(--brand,#24617A)!important}
 html[data-theme=dark] .topbar .mmtop .m1{color:#8FC5D8!important}
 @media (max-width:1180px){.mmhero{display:block}}
-/* 2. Header buttons on phones: all on the right, a thin divider between language/location and the contact buttons */
-@media (max-width:760px){
- .topbar .langsel{margin-inline-start:auto!important}
- #pvWaTop{margin-inline-start:.75rem!important;position:relative}
- #pvWaTop::before{content:"";position:absolute;inset-inline-start:calc(-.375rem - 1px);top:18%;bottom:18%;width:1px;background:var(--line,#D9E2DF);pointer-events:none}
-}
-/* 3. Section tabs on phones: four tabs that fit the width, number above the name; "Get in touch" is already in the hero and at the bottom */
-@media (max-width:640px){
- .secnav .wrap{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:.15rem;overflow:visible;padding-block:.3rem}
- .secnav a[href="#contact"]{display:none}
- .secnav a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;white-space:normal;font-size:.8rem!important;line-height:1.15;padding:.35rem .2rem;min-width:0}
- .secnav a b{margin:0 0 .12rem!important;font-size:.82rem!important}
-}
 /* 4. Values on phones: one format for all six, number on the left, words on the right; Integrity stays first and a little larger */
 @media (max-width:640px){
  #values .vint{grid-template-columns:2.6rem minmax(0,1fr)!important;align-items:start!important;gap:.85rem!important;padding:18px 0 14px!important}
