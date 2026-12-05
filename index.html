@@ -1177,7 +1177,11 @@ html .mmbar,html.dark .mmbar,.mmbar{background:transparent!important} /* 20:44 F
  .hv5-hl{width:72px;height:auto;flex:none}
 }
 </style>
-<style id="fsoc-css">footer .fbrand{flex-wrap:wrap;row-gap:18px}.fsoc{flex-basis:100%;display:flex;gap:20px;align-items:center}.fsoc a{line-height:0;color:#9DB0B2;transition:color .15s}.fsoc a:hover,.fsoc a:focus-visible{color:#E9925A}</style><style id="fcareers-align">/* 4 Dec 00:24 Fadi: Careers lines up with the rows on the left */@media (min-width:761px){footer .fcols h4.fh2{margin-top:.65rem;margin-bottom:calc(.7rem - 1.5px)}html[dir=rtl] footer .fcols h4.fh2{margin-top:calc(.65rem - 2px)}}</style><style id="pm4dec">
+<style id="fsoc-css">footer .fbrand{flex-wrap:wrap;row-gap:18px}.fsoc{flex-basis:100%;display:flex;gap:20px;align-items:center}.fsoc a{line-height:0;color:#9DB0B2;transition:color .15s}.fsoc a:hover,.fsoc a:focus-visible{color:#E9925A}
+/* 5 Dec (Fadi 12:37, go 13:00): social icons grow on hover */
+.fsoc a{display:inline-flex;transition:color .15s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.fsoc a:hover,.fsoc a:focus-visible{transform:scale(1.4)}
+@media (prefers-reduced-motion:reduce){.fsoc a{transition:color .15s}.fsoc a:hover,.fsoc a:focus-visible{transform:none}}</style><style id="fcareers-align">/* 4 Dec 00:24 Fadi: Careers lines up with the rows on the left */@media (min-width:761px){footer .fcols h4.fh2{margin-top:.65rem;margin-bottom:calc(.7rem - 1.5px)}html[dir=rtl] footer .fcols h4.fh2{margin-top:calc(.65rem - 2px)}}</style><style id="pm4dec">
 /* 4 Dec (Fadi, product review): mobile header, partner link, values, team numbers, offer cards; desktop hero fits one screen */
 /* 1. Partner link: no longer above the hero on phones and tablets; it sits under the hero buttons. "Machine builder?" in brand blue, "Become a partner" in orange (Fadi 14:11) */
 .mmbar{display:none!important}
