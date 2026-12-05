@@ -1516,6 +1516,19 @@ html[dir=rtl] #careers .cr-form input[dir=ltr]{text-align:right}
 #careers .cr-mapbg{-webkit-mask-image:radial-gradient(ellipse 62% 58% at 58% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 58% 50%,#000 62%,transparent 100%)}
 [data-theme=dark] #careers .cr-mapbg .mapcard{--map-land:#1A2F36;--map-ink:#E6EEED;--map-halo:#0D1A1E}
 
+/* mobile: application progress as a small ring at the top right (Fadi 12:08) */
+.cr-mprog{display:none}
+@media (max-width:760px){
+ .topbar .cr-mprog{display:grid;place-items:center;position:relative;width:40px;height:40px;margin-inline-start:auto;order:99;flex:none}
+ .cr-mprog svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+ .cr-mprog circle{fill:none;stroke-width:3.5}
+ .cr-mprog .t{stroke:var(--line)}
+ .cr-mprog .v{stroke:var(--brand);stroke-linecap:round;stroke-dasharray:97.4;stroke-dashoffset:97.4;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)}
+ .cr-mprog.full .v{stroke:#2E8A5F}
+ .cr-mprog span{font-size:.68rem;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+ .secnav .cr-prog{display:none}
+}
+
 </style>
 </head>
 <body><header class="nav">
@@ -1530,7 +1543,7 @@ html[dir=rtl] #careers .cr-form input[dir=ltr]{text-align:right}
     </div>
     <button type="button" class="themebtn" id="themeBtn" aria-label="Switch light or dark mode"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span class="t-dark">Dark mode</span><span class="t-light">Light mode</span></button>
     <a class="mmtop crcta" href="#apply"><span class="m1" dir="auto">Careers</span><span class="m2" dir="auto">Apply now</span></a>
-    <button type="button" class="playbtn" id="playBtn" aria-haspopup="dialog" aria-label="Play a game" title="Play a game"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 5.5l-1 4.2a2.6 2.6 0 0 1-4.5 1.1L14 16h-4l-1.4 1.8a2.6 2.6 0 0 1-4.5-1.1l-1-4.2A4.5 4.5 0 0 1 7.5 7z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17" cy="13" r=".6" fill="currentColor"/></svg></button>
+    <button type="button" class="playbtn" id="playBtn" aria-haspopup="dialog" aria-label="Play a game" title="Play a game"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 5.5l-1 4.2a2.6 2.6 0 0 1-4.5 1.1L14 16h-4l-1.4 1.8a2.6 2.6 0 0 1-4.5-1.1l-1-4.2A4.5 4.5 0 0 1 7.5 7z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17" cy="13" r=".6" fill="currentColor"/></svg></button><div class="cr-mprog" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="15.5"/><circle class="v" cx="18" cy="18" r="15.5"/></svg><span>0%</span></div>
   </div>
   <nav class="secnav" aria-label="Sections"><div class="wrap"><a href="#vision"><b>01</b> Our vision</a><a href="#how"><b>02</b> How we work</a><a href="#roles"><b>03</b> Open vacancies</a><a href="#apply"><b>04</b> Apply</a><div class="cr-prog" aria-hidden="true"><span class="cr-plab">Your application</span><div class="cr-pbar"><i></i></div><span class="cr-ptxt"></span></div></div></nav>
 </header><main id="careers"><section id="vision" class="hero cr-hero3"><div class="cr-mapbg" aria-hidden="true"><idst-map bare></idst-map></div><div class="wrap"><div class="hero-copy cr-hcopy"><span class="kicker"><span class="kk"><span>Careers at Intelligent Distribution</span></span></span><h1 class="h1s">Join our vision of enabling MENA manufacturers to compete globally on quality and cost.</h1><p class="lead">We specify, install, commission and maintain production machines for factories in 16 markets across the Middle East, North Africa and Türkiye.</p></div></div></section><section id="how" class="band-deep ab4 ab5 cr-vals"><div class="wrap"><div class="chap"><span>01</span>How we work</div><h2 class="h2s rvl"><span class="l1">To our customers, a partner, not a supplier.</span> <span class="l2">To our people, partners, not just employees.</span></h2><div class="abk" id="values">
@@ -1738,7 +1751,7 @@ function filled(s){var n=+s.dataset.s,E=F.elements;
  if(n===4){if(!val('exp'))return false;if(val('exp')==='0')return true;var r2=JOBS.children[0];return !!(r2&&['co','site','title','fm','fy'].every(function(k){return r2.querySelector('[name='+k+']').value.trim()}))}
  if(n===5)return [].slice.call(F.querySelectorAll('textarea[data-min]')).every(function(t){return t.value.trim().length>=+t.dataset.min});
  if(n===6)return $('c-consent').checked;return false}
-function prog(){if(!secs||!bar)return;var d=0;secs.forEach(function(s){var ok=filled(s);s.classList.toggle('done',ok);if(ok)d++});var p=Math.round(d/secs.length*100);bar.style.width=p+'%';ptx.textContent=fmt(C.prog,{p:p})}
+function prog(){if(!secs||!bar)return;var d=0;secs.forEach(function(s){var ok=filled(s);s.classList.toggle('done',ok);if(ok)d++});var p=Math.round(d/secs.length*100);bar.style.width=p+'%';ptx.textContent=fmt(C.prog,{p:p});var mp=document.querySelector('.cr-mprog');if(mp){mp.querySelector('.v').style.strokeDashoffset=(97.4*(1-p/100)).toFixed(1);mp.querySelector('span').textContent=p+'%';mp.classList.toggle('full',p===100)}}
 prog();
 function hdr(){var h=document.querySelector('header.nav');F.style.setProperty('--hdr',(h?h.getBoundingClientRect().height:0)+'px')}hdr();window.addEventListener('resize',hdr);
 
