@@ -1529,6 +1529,27 @@ html[dir=rtl] #careers .cr-form input[dir=ltr]{text-align:right}
  .secnav .cr-prog{display:none}
 }
 
+/* v1.7.1 (Fadi 12:14): whole map visible, countries faded behind the text, dots stronger; website section spacing; footer colours */
+#careers .cr-hero3::before{background:none!important}
+#careers .cr-mapbg{inset-inline-end:2vw!important;width:min(1180px,74vw)!important;-webkit-mask-image:none!important;mask-image:none!important}
+#careers .cr-mapbg idst-map{display:block}
+#careers .cr-mapB{position:absolute;inset:0}
+#careers .cr-mapA .ld,#careers .cr-mapA .hubring{visibility:hidden}
+#careers .cr-mapB .mena-map path,#careers .cr-mapB .mena-map text,#careers .cr-mapB .mena-map rect,#careers .cr-mapB .mena-map line,#careers .cr-mapB .mena-map polyline,#careers .cr-mapB .mena-map polygon,#careers .cr-mapB .mena-map image{visibility:hidden}
+#careers .cr-mapA{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,.3) 30%,#000 60%,#000 98.5%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,.3) 30%,#000 60%,#000 98.5%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect}
+#careers .cr-mapB{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.7) 30%,#000 60%);mask-image:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.7) 30%,#000 60%)}
+#careers .cr-sec,#careers .cr-vals{padding:96px 0 64px}
+#careers .cr-roles{padding-bottom:96px}
+footer .fcols li,footer .fcols li a{color:rgb(230,238,237)!important;opacity:1!important}
+@media (max-width:900px){
+ #careers .cr-hero3{min-height:0;padding-block:28px 36px!important}
+ #careers .cr-mapbg{width:175vw!important;inset-inline-end:-30vw!important;opacity:1!important;top:58%}
+ #careers .cr-mapA .mena-map text{visibility:hidden}
+ #careers .cr-mapA{-webkit-mask-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+ #careers .cr-mapB{-webkit-mask-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6));mask-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6))}
+ #careers .cr-sec,#careers .cr-vals,#careers .cr-roles{padding:40px 0}
+}
+
 </style>
 </head>
 <body><header class="nav">
@@ -1542,11 +1563,11 @@ html[dir=rtl] #careers .cr-form input[dir=ltr]{text-align:right}
       </div>
     </div>
     <button type="button" class="themebtn" id="themeBtn" aria-label="Switch light or dark mode"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span class="t-dark">Dark mode</span><span class="t-light">Light mode</span></button>
-    <a class="mmtop crcta" href="#apply"><span class="m1" dir="auto">Careers</span><span class="m2" dir="auto">Apply now</span></a>
+    <a class="mmtop crcta" href="../"><span class="m1" dir="auto">Go back to</span><span class="m2" dir="auto">i-dst.com</span></a>
     <button type="button" class="playbtn" id="playBtn" aria-haspopup="dialog" aria-label="Play a game" title="Play a game"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 5.5l-1 4.2a2.6 2.6 0 0 1-4.5 1.1L14 16h-4l-1.4 1.8a2.6 2.6 0 0 1-4.5-1.1l-1-4.2A4.5 4.5 0 0 1 7.5 7z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="15.5" cy="11" r=".6" fill="currentColor"/><circle cx="17" cy="13" r=".6" fill="currentColor"/></svg></button><div class="cr-mprog" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="15.5"/><circle class="v" cx="18" cy="18" r="15.5"/></svg><span>0%</span></div>
   </div>
   <nav class="secnav" aria-label="Sections"><div class="wrap"><a href="#vision"><b>01</b> Our vision</a><a href="#how"><b>02</b> How we work</a><a href="#roles"><b>03</b> Open vacancies</a><a href="#apply"><b>04</b> Apply</a><div class="cr-prog" aria-hidden="true"><span class="cr-plab">Your application</span><div class="cr-pbar"><i></i></div><span class="cr-ptxt"></span></div></div></nav>
-</header><main id="careers"><section id="vision" class="hero cr-hero3"><div class="cr-mapbg" aria-hidden="true"><idst-map bare></idst-map></div><div class="wrap"><div class="hero-copy cr-hcopy"><span class="kicker"><span class="kk"><span>Careers at Intelligent Distribution</span></span></span><h1 class="h1s">Join our vision of enabling MENA manufacturers to compete globally on quality and cost.</h1><p class="lead">We specify, install, commission and maintain production machines for factories in 16 markets across the Middle East, North Africa and Türkiye.</p></div></div></section><section id="how" class="band-deep ab4 ab5 cr-vals"><div class="wrap"><div class="chap"><span>01</span>How we work</div><h2 class="h2s rvl"><span class="l1">To our customers, a partner, not a supplier.</span> <span class="l2">To our people, partners, not just employees.</span></h2><div class="abk" id="values">
+</header><main id="careers"><section id="vision" class="hero cr-hero3"><div class="cr-mapbg" aria-hidden="true"><idst-map bare class="cr-mapA"></idst-map><idst-map bare class="cr-mapB"></idst-map></div><div class="wrap"><div class="hero-copy cr-hcopy"><span class="kicker"><span class="kk"><span>Careers at Intelligent Distribution</span></span></span><h1 class="h1s">Join our vision of enabling MENA manufacturers to compete globally on quality and cost.</h1><p class="lead">We specify, install, commission and maintain production machines for factories in 16 markets across the Middle East, North Africa and Türkiye.</p></div></div></section><section id="how" class="band-deep ab4 ab5 cr-vals"><div class="wrap"><div class="chap"><span>01</span>How we work</div><h2 class="h2s rvl"><span class="l1">To our customers, a partner, not a supplier.</span> <span class="l2">To our people, partners, not just employees.</span></h2><div class="abk" id="values">
       <div class="abhd5"><span class="kick5">Our values and principles</span><h3 class="abh5">What we deliver comes from who we are.</h3></div>
       <div class="vint rl" style="--i:0"><span class="vin" aria-hidden="true">01</span><div class="vih"><h4><span class="kw kw2">Integrity</span> comes first.</h4><p>We do the right thing, even when no one is watching.</p></div>
         </div>
