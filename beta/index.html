@@ -2109,5 +2109,12 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 var px=document.querySelector('#supply .px');if(!px)return;px.querySelectorAll('.px-g').forEach(function(g){g.classList.remove('open');var t=g.querySelector('[role=tab]');if(t)t.setAttribute('aria-selected','false')});
 px.querySelectorAll('.px-panel').forEach(function(p){p.hidden=true;p.style.height=p.style.overflow=p.style.transition=''});px.dataset.sel=''}catch(e){}}
 if(document.readyState==='complete')setTimeout(shut,0);else addEventListener('load',function(){setTimeout(shut,0)})})();</script>
+<style id="pm7dec">/* 7 Dec (Fadi 14:52): iPhone Safari drew oversized see-through copies of the What you buy photos while scrolling. On phones and touch screens: no slow zoom on those photos, and each photo and card is painted inside its own frame. Computers unchanged. */
+@media (hover:none),(max-width:960px){
+ .pb img{animation:none!important;transform:none!important;will-change:auto!important}
+ .pb .im{position:relative;isolation:isolate;contain:paint;-webkit-transform:translateZ(0);transform:translateZ(0)}
+ .pb{contain:paint}
+}
+</style>
 </body>
 </html>
