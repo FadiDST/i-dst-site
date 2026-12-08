@@ -9,7 +9,7 @@
 <link rel="icon" href="/brand/favicon.svg">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <script src="/brand/brand.js"></script>
-<!-- 8 Dec (Fadi 06:05): Become a partner page = form v3 from the review preview, robot arm kept top right, email and buttons in the top bar. Beta only. -->
+<!-- 8 Dec (Fadi 06:05, deploy 06:41): Become a partner page = form v3, robot arm top right, builders@ and buttons in the top bar. Send posts to the Call Desk (/supplier, Supplier lead for Fadi); fallback: email builders@i-dst.com. -->
 <style>
 @font-face{font-family:Flags;src:url(/fonts/TwemojiCountryFlags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF}
 :root{--ink:#17282B;--muted:#5A6B6D;--navy:#12313C;--deep:#0B1F26;--teal:#24617A;--sky:#8FC5D8;--soft:#EAF2F3;--line:#D5E0E2;--bg:#F4F6F5;--warm:#E9925A;--err:#B23A2E;--f:Flags,Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--fa:Flags,"IBM Plex Sans Arabic",Figtree,system-ui,sans-serif}
@@ -344,7 +344,7 @@ function setLang(l){L=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 let pref='';try{pref=localStorage.getItem('idst-lang')||''}catch(e){}
 if(pref==='ar'||(!pref&&/^ar/i.test(navigator.language||'')))setLang('ar');
-/* submit: beta shows the confirmation only; the live version posts to the Call Desk */
+/* submit */
 const f=document.getElementById('f'),err=document.getElementById('err');
 const telOk=v=>/^\+\d[\d\s()-]{6,}$/.test(v.trim())&&v.replace(/\D/g,'').length>=8&&v.replace(/\D/g,'').length<=15;
 f.addEventListener('submit',e=>{e.preventDefault();f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));document.getElementById('e-mobile').textContent='';document.getElementById('e-wa').textContent='';err.textContent='';let bad=0;
@@ -360,7 +360,26 @@ f.addEventListener('submit',e=>{e.preventDefault();f.querySelectorAll('.bad').fo
  if(!st.types.size)need(document.querySelector('[data-p=msearch]').closest('.f'));
  if(bad){err.textContent=t('errAll');const b=f.querySelector('.bad');if(b)b.scrollIntoView({block:'center',behavior:'smooth'});return}
  if(!document.getElementById('agree').checked){err.textContent=t('eAgree');return}
- f.style.display='none';const d=document.getElementById('done');d.style.display='block';d.scrollIntoView({block:'center',behavior:'smooth'})});
+ send()});
+/* Send: to the Call Desk as a Supplier lead for Fadi (endpoint /supplier). Beta posts to the beta service. If sending fails, the visitor can email builders@i-dst.com instead. */
+const API='https://idst-lead-5200-'+(/^\/beta(\/|$)/.test(location.pathname)?'beta':'prod')+'.twil.io';
+const CAT={"Packaging: primary":"packaging","Packaging: secondary and end of line":"endofline","Food and beverage processing":"processing","Pharmaceutical and medical":"processing","Chemicals, cosmetics and detergents":"processing","Inspection and quality":"inspection","Automation and robotics":"robotics","Parts and other":"parts"};
+const cnEn=v=>{const c=CO.find(x=>x[0]===v);return c?c[1]:v};
+function summary(){const E=f.elements,types=[...st.types].map(short),links=[...document.querySelectorAll('#links input')].map(i=>i.value.trim()).filter(Boolean);
+ const addr=[E.street.value,E.city.value,st.acountry==='US'?st.state:E.state.value,E.postcode.value,cnEn(st.acountry)].map(x=>(x||'').trim()).filter(Boolean).join(', ');
+ return {types,links,addr,lines:['Annual sales (USD): '+T.en[st.sales],'Address: '+addr,E.pin.value.trim()?'Map: '+E.pin.value.trim():'','WhatsApp: '+(same.checked?mobile.value.trim():(wa.value.trim()||'not given')),'Machine types: '+types.join('; '),links.length?'Machine links: '+links.join(' '):'',E.machines.value.trim()?'Machines: '+E.machines.value.trim():'',E.other.value.trim()?'Other: '+E.other.value.trim():''].filter(Boolean)}}
+function mailHref(){const E=f.elements,m=summary();const body=['Company: '+E.company.value+' ('+E.website.value+')','Country of origin: '+cnEn(st.origin),'Contact: '+E.name.value+', '+E.role.value,'Email: '+E.email.value,'Mobile: '+mobile.value].concat(m.lines,E.catalog.value.trim()?['Catalog: '+E.catalog.value.trim()]:[]).join('\n');
+ return 'mailto:builders@i-dst.com?subject='+encodeURIComponent('Machine builder registration: '+E.company.value)+'&body='+encodeURIComponent(body)}
+const sendB=f.querySelector('.send');
+async function send(){const E=f.elements,m=summary();
+ const cats=[...new Set([...st.types].map(v=>(/\|Coding and marking$/.test(v)?'marking':CAT[v.split('|')[0]]||'other')))];
+ const q=new URLSearchParams({company:E.company.value.trim(),site:E.website.value.trim(),country:cnEn(st.origin),name:E.name.value.trim(),role:E.role.value.trim(),email:E.email.value.trim(),phone:mobile.value.replace(/[^\d+]/g,''),
+  cats:cats.join(','),catsOther:m.types.join('; ').slice(0,118),catalogue:E.catalog.value.trim(),msg:m.lines.join(' | ').slice(0,800),consent:'yes',lang:L,cmp:new URLSearchParams(location.search).get('cmp')||''});
+ sendB.disabled=true;sendB.textContent=L==='ar'?'جارٍ الإرسال…':'Sending…';
+ let ok=false;try{const r=await fetch(API+'/supplier',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:q.toString()});const j=await r.json().catch(()=>({}));ok=r.ok&&j.ok}catch(e){}
+ sendB.disabled=false;sendB.textContent=t('send');
+ if(!ok){err.innerHTML=esc(L==='ar'?'تعذّر الإرسال الآن. ':'We could not send this right now. ')+'<a href="'+mailHref()+'">'+esc(L==='ar'?'أرسلوه بالبريد إلى builders@i-dst.com':'Email it to builders@i-dst.com instead')+'</a>';return}
+ f.style.display='none';const d=document.getElementById('done');d.style.display='block';d.scrollIntoView({block:'center',behavior:'smooth'})}
 // robot: picks blocks off the conveyor and builds a machine, then starts again
 const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
 const S={x:330,y:250},L1=118,L2=108,BW=44,BH=24,PICK={x:150,y:288-BH};
