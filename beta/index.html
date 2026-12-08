@@ -2117,10 +2117,10 @@ if(document.readyState==='complete')setTimeout(shut,0);else addEventListener('lo
 }
 </style>
 <style id="pb-still-1208">
-/* 8 Dec, Fadi: offering 3's two photos are centered at the same size as the three-photo offerings. The class is bx2, never b2: .b2 is the pulsing beacon animation elsewhere on the page. Each photo is painted inside its frame on every screen */
+/* 8 Dec, Fadi: offering 3's two photos fill the full width as wide rectangles (16:9 from tablet up), so the captions run to two lines. The class is bx2, never b2: .b2 is the pulsing beacon animation elsewhere on the page. Each photo is painted inside its frame on every screen */
 .pb .im{position:relative;isolation:isolate;contain:paint;-webkit-transform:translateZ(0);transform:translateZ(0)}
-.px-blocks.bx2{max-width:none;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));width:calc((200% - clamp(14px,1.8vw,22px))/3);margin-inline:auto}
-@media (max-width:999px){.px-blocks.bx2{width:auto;margin-inline:0}}
+.px-blocks.bx2{max-width:none;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin-inline:0}
+@media (min-width:641px){.px-blocks.bx2 .pb .im{aspect-ratio:16/9}}
 </style>
 </body>
 </html>
