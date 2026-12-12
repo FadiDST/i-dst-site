@@ -1754,6 +1754,18 @@ MA:{n:["Youssef El Idrissi","يوسف الإدريسي"],e:"youssef@example.com"
 })();
 </script>
 <style>
+/* the flag rises on its pole by itself every 15 seconds, the same move as on hover (Fadi 12 Dec 23:32) */
+#locBtn.fl-up #locFlag::before{height:26px}
+#locBtn.fl-up #locFlag>*{translate:1px -7px;animation:pvFlagW 1.6s ease-in-out .65s 2}
+@media (prefers-reduced-motion:reduce){#locBtn.fl-up #locFlag::before{height:0}#locBtn.fl-up #locFlag>*{translate:none;animation:none}}
+</style>
+<script>
+(function(){var b=document.getElementById('locBtn');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function up(){if(document.hidden||b.matches(':hover')||b.getAttribute('aria-expanded')==='true')return;var f=document.getElementById('locFlag');if(!f||!f.firstElementChild)return;
+ b.classList.add('fl-up');setTimeout(function(){b.classList.remove('fl-up')},4200)}
+setTimeout(function(){up();setInterval(up,15000)},5000)})();
+</script>
+<style>
 /* animated tool cursors, comic style (beta, Fadi 12 Dec 22:38) */
 .cm-sty{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
 .cm-sty[hidden],.cm-sth[hidden]{display:none}
