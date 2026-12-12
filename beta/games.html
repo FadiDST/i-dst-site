@@ -471,7 +471,7 @@ function hud(id){const r=document.getElementById(id);return{a:r.querySelector(".
   function chip(b){disc=b.dataset.d;try{localStorage.setItem("idst-lr-disc",disc)}catch(x){}root.querySelectorAll(".lr-d").forEach(x=>x.classList.toggle("on",x===b))}
   root.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.closest(".lr-d");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();chip(b)}});
   root.addEventListener("click",e=>{const b=e.target.closest(".lr-d");if(!b)return;disc=b.dataset.d;try{localStorage.setItem("idst-lr-disc",disc)}catch(x){}root.querySelectorAll(".lr-d").forEach(x=>x.classList.toggle("on",x===b))});
-  const leg=["bolt","jam","spark","alarm"].map(k=>'<span><svg viewBox="0 0 40 40" aria-hidden="true">'+ICON[k]+'</svg>'+FN[k]+' <b>→</b> <img alt="" src="'+TOOLS[FT[k].t].u+'">'+T[FT[k].t]+'</span>').join("");
+  const leg=["bolt","jam","spark","alarm"].map(k=>'<span><svg viewBox="0 0 40 40" aria-hidden="true">'+ICON[k]+'</svg>'+FN[k]+' <b>'+(AR?'←':'→')+'</b> <img alt="" src="'+TOOLS[FT[k].t].u+'">'+T[FT[k].t]+'</span>').join("");
   const D=AR?{all:"الكل",mech:"ميكانيكا",elec:"كهرباء",auto:"أتمتة"}:{all:"All",mech:"Mechanical",elec:"Electrical",auto:"Automation"};
   const chips=Object.keys(D).map(k=>'<span role="button" tabindex="0" class="lr-d'+(k===disc?" on":"")+'" data-d="'+k+'">'+D[k]+'</span>').join("");
   const how=(AR?"تظهر الأعطال على خط التعبئة. اختر الأداة الصحيحة ثم انقر على العطل قبل أن يتوقف الخط.":"Faults pop up on the packaging line. Pick the right tool, then click the fault before the line stops.")+'<span class="lr-leg">'+leg+'</span><span class="lr-dl">'+(AR?"تخصصك":"Your discipline")+'</span><span class="lr-ds">'+chips+'</span>';
