@@ -1824,22 +1824,12 @@ MA:{n:["Youssef El Idrissi","يوسف الإدريسي"],e:"youssef@example.com"
 @keyframes ifx-shake{0%{transform:none}8%{transform:translate(1.2px,-.8px)}16%{transform:translate(-1px,1px)}24%{transform:translate(1px,.8px)}32%{transform:translate(-1.2px,-.6px)}40%{transform:translate(.8px,1px)}48%{transform:translate(-.8px,-1px)}56%{transform:translate(1px,.4px)}64%{transform:translate(-1px,.8px)}72%{transform:translate(.6px,-.6px)}80%{transform:none}100%{transform:none}}
 #idstTool.ifx-go .ifx-sl{animation:ifx-slide .44s cubic-bezier(.3,0,.2,1)}
 @keyframes ifx-slide{0%{transform:none}34%{transform:translate(-7.56px,-6.34px)}56%{transform:translate(-7.56px,-6.34px)}80%{transform:translate(.8px,.7px)}100%{transform:none}}
-/* size buttons: each label at its own size, with the chosen tool at that size (Fadi 12 Dec 23:02) */
-.cm-size{align-items:end}
-.cm-size button[data-size]{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-height:70px;padding:8px 2px 9px;line-height:1;white-space:nowrap;overflow:hidden}
-.cm-size button[data-size="32"]{font-size:.66rem;font-weight:500;letter-spacing:.08em}
-.cm-size button[data-size="48"]{font-size:.86rem;font-weight:700;letter-spacing:.01em}
-.cm-size button[data-size="64"]{font-size:1.16rem;font-weight:800;letter-spacing:-.025em}
-.ifx-szi{display:grid;place-items:end center;flex:none;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
-.ifx-szi img,.ifx-szi svg{display:block}
-[data-size="32"] .ifx-szi img,[data-size="32"] .ifx-szi svg{width:14px;height:14px}
-[data-size="48"] .ifx-szi img,[data-size="48"] .ifx-szi svg{width:21px;height:21px}
-[data-size="64"] .ifx-szi img,[data-size="64"] .ifx-szi svg{width:30px;height:30px}
-.cm-size button[data-size="32"]:hover .ifx-szi{transform:scale(.8) rotate(-6deg)}
-.cm-size button[data-size="48"]:hover .ifx-szi{transform:rotate(-10deg)}
-.cm-size button[data-size="64"]:hover .ifx-szi{transform:scale(1.18) rotate(-8deg)}
-.ifx-szi.ifx-boing{animation:ifx-boing .45s cubic-bezier(.3,1.7,.5,1)}
-@keyframes ifx-boing{0%{transform:scale(.6)}45%{transform:scale(1.35) rotate(-10deg)}70%{transform:scale(.92)}100%{transform:none}}
+/* size buttons: each word at its own size, centred (Fadi 12 Dec 23:02 and 23:05) */
+.cm-size{align-items:stretch}
+.cm-size button[data-size]{display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:4px 2px;line-height:1;white-space:nowrap;overflow:hidden}
+.cm-size button[data-size="32"]{font-size:.68rem;font-weight:500;letter-spacing:.08em}
+.cm-size button[data-size="48"]{font-size:.88rem;font-weight:700;letter-spacing:.01em}
+.cm-size button[data-size="64"]{font-size:1.18rem;font-weight:800;letter-spacing:-.025em}
 @media (prefers-reduced-motion:reduce){#idstTool,.ifx{display:none!important}}
 </style>
 <script>
@@ -1872,9 +1862,7 @@ function place(){if(!tool||!C0||!C0[cur])return;tool.style.transform='translate3
 function vis(v){if(tool)tool.classList.toggle('ifx-on',!!v)}
 function styUI(show){document.querySelectorAll('.cm-sth,.cm-sty').forEach(function(n){n.hidden=!show});document.querySelectorAll('.cm-sty [data-sty]').forEach(function(b){b.classList.toggle('cur',b.dataset.sty===sty)})}
 function setSty(v){if(!B[v])return;sty=v;try{localStorage.setItem('idst-cursor-style',v)}catch(e){}styUI(act)}
-var ARW='<svg viewBox="0 0 24 24"><path d="M5 3 L5 19 L9.5 15 L12.5 21.5 L15.3 20.2 L12.4 13.8 L18.5 13.8 Z" fill="currentColor" stroke="var(--surface,#fff)" stroke-width="1.2" stroke-linejoin="round"/></svg>';
-function szUI(c,C){var src=C&&C[c]?C[c].u:null;document.querySelectorAll('.cm-size [data-size]').forEach(function(b){var i=b.querySelector('.ifx-szi');if(!i){i=document.createElement('span');i.className='ifx-szi';i.setAttribute('aria-hidden','true');b.insertBefore(i,b.firstChild)}var h=src?'<img alt="" src="'+src+'">':ARW;if(i.dataset.c!==c){i.innerHTML=h;i.dataset.c=c}})}
-window.idstCurFx=function(c,s,C){szUI(c,C);cur=c;size=s;C0=C;act=!!(C&&C[c])&&FINE.matches&&!RM.matches;styUI(act);
+window.idstCurFx=function(c,s,C){cur=c;size=s;C0=C;act=!!(C&&C[c])&&FINE.matches&&!RM.matches;styUI(act);
  if(!act){vis(false);return false}
  if(!tool)build(C);Object.keys(kits).forEach(function(k){kits[k].classList.toggle('ifx-act',k===c)});u.style.setProperty('--k',s/128);place();return true};
 function burst(px,py,sc,top,kind){var f=document.createElement('div'),d=Math.round(size*sc);f.className='ifx'+(top?' ifx-top':'');
@@ -1890,7 +1878,6 @@ addEventListener('pointerdown',function(e){if(!act||e.pointerType!=='mouse'||e.b
 document.addEventListener('mouseout',function(e){if(!e.relatedTarget)vis(false)});
 addEventListener('blur',function(){vis(false)});
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.cm-sty [data-sty]');if(b)setSty(b.dataset.sty)},true);
-document.addEventListener('click',function(e){var z=e.target&&e.target.closest&&e.target.closest('.cm-size [data-size]');if(!z||z.getAttribute('aria-disabled')==='true')return;var i=z.querySelector('.ifx-szi');if(i){i.classList.remove('ifx-boing');void i.offsetWidth;i.classList.add('ifx-boing')}},true);
 })();
 </script>
 
