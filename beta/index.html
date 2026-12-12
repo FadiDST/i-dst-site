@@ -1879,7 +1879,7 @@ function place(){if(!tool||!C0||!C0[cur])return;tool.style.transform='translate3
 function vis(v){if(tool)tool.classList.toggle('ifx-on',!!v)}
 function styUI(show){document.querySelectorAll('.cm-sth,.cm-sty').forEach(function(n){n.hidden=!show});document.querySelectorAll('.cm-sty [data-sty]').forEach(function(b){b.classList.toggle('cur',b.dataset.sty===sty)})}
 function setSty(v){if(!B[v])return;sty=v;try{localStorage.setItem('idst-cursor-style',v)}catch(e){}styUI(act)}
-window.idstCurFx=function(c,s,C){cur=c;size=s;C0=C;act=!!(C&&C[c])&&FINE.matches&&!RM.matches;styUI(act);
+window.idstCurFx=function(c,s,C){cur=c;size=s;C0=C;act=!!(C&&C[c])&&FINE.matches&&!RM.matches;styUI(act);if(typeof FR!=='undefined')FR.forEach(frStyle);
  if(!act){vis(false);return false}
  if(!tool)build(C);Object.keys(kits).forEach(function(k){kits[k].classList.toggle('ifx-act',k===c)});u.style.setProperty('--k',s/128);place();return true};
 function burst(px,py,sc,top,kind){var f=document.createElement('div'),d=Math.round(size*sc);f.className='ifx'+(top?' ifx-top':'');
@@ -1896,6 +1896,18 @@ document.addEventListener('mouseout',function(e){if(!e.relatedTarget)vis(false)}
 addEventListener('blur',function(){vis(false)});
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.cm-sty [data-sty]');if(b)setSty(b.dataset.sty)},true);
 
+
+/* the harvester boxes are our own pages inside frames: follow the mouse into them too; other frames (games) keep the normal cursor */
+var FR=[],HOOK=['hvFrame','hvCta'];
+function frStyle(d){try{if(!d.defaultView)return;var st=d.getElementById('ifx-cur-st');if(!st){st=d.createElement('style');st.id='ifx-cur-st';(d.head||d.documentElement).appendChild(st)}st.textContent=act?'*,*::before,*::after{cursor:none!important}input,textarea,select,[contenteditable=true]{cursor:text!important}':''}catch(e){}}
+function hookFrame(f){function attach(){var d;try{d=f.contentDocument}catch(e){return}if(!d||d.ifxHooked||!d.documentElement)return;d.ifxHooked=1;FR=FR.filter(function(o){return o.defaultView});FR.push(d);frStyle(d);
+  var off=function(){var r=f.getBoundingClientRect();return [r.left+f.clientLeft,r.top+f.clientTop]};
+  d.addEventListener('pointermove',function(e){if(!act||e.pointerType!=='mouse')return;var o=off();x=o[0]+e.clientX;y=o[1]+e.clientY;var t=e.target;vis(!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]')));place()},{passive:true,capture:true});
+  d.addEventListener('pointerdown',function(e){if(!act||e.pointerType!=='mouse'||e.button!==0)return;var o=off();x=o[0]+e.clientX;y=o[1]+e.clientY;place();fire()},{capture:true});
+  d.addEventListener('mouseout',function(e){if(!e.relatedTarget)vis(false)})}
+ f.addEventListener('load',attach);attach()}
+HOOK.forEach(function(id){var f=document.getElementById(id);if(f)hookFrame(f)});
+document.addEventListener('pointerover',function(e){var t=e.target;if(act&&t&&t.tagName==='IFRAME'&&HOOK.indexOf(t.id)<0)vis(false)},true);
 /* comic name labels: tool names in the chosen style, style names in their own style */
 var tt=null,ttEl=null,ttTimer=0;
 function ttHide(){clearTimeout(ttTimer);if(ttEl&&ttEl.dataset.ifxTt!=null){ttEl.setAttribute('title',ttEl.dataset.ifxTt);delete ttEl.dataset.ifxTt}ttEl=null;if(tt)tt.classList.remove('show')}
