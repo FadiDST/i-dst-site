@@ -2486,5 +2486,14 @@ if(document.readyState==='complete')setTimeout(shut,0);else addEventListener('lo
 .px-blocks.bx2{max-width:none;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin-inline:0}
 @media (min-width:641px){.px-blocks.bx2 .pb .im{aspect-ratio:16/9}}
 </style>
+<style>
+/* footer mobile: bigger logo and social icons on one row, slogan centred below on one line; desktop unchanged (Fadi 13 Dec 08:01, 09:31, 09:36) */
+@media (max-width:760px){
+footer .fcols .fbrand{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;row-gap:16px}
+footer .fcols .fbrand img{grid-row:1;grid-column:1;height:56px}
+footer .fcols .fbrand .fsoc{grid-row:1;grid-column:2;justify-content:flex-end;flex-basis:auto}
+footer .fcols .fbrand .ftag{grid-row:2;grid-column:1/-1;flex-direction:row;flex-wrap:wrap;column-gap:.32em;border:0;padding:0;justify-content:center;text-align:center}
+}
+</style>
 </body>
 </html>
