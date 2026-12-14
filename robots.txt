@@ -1,2 +1,19 @@
+# i-DST: search engines may list the public pages only (Fadi, 14 Dec 2026).
+# Everything not allowed below stays out of search results.
 User-agent: *
+Allow: /$
+Allow: /index.html
+Allow: /careers/
+Allow: /privacy.html
+Allow: /privacy-ar.html
+Allow: /terms.html
+Allow: /terms-ar.html
+Allow: /cookies.html
+Allow: /cookies-ar.html
+Allow: /assets/
+Allow: /fonts/
+Allow: /img/
+Allow: /media/
 Disallow: /
+
+Sitemap: https://i-dst.com/sitemap.xml
