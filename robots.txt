@@ -6,6 +6,7 @@ Allow: /$
 Allow: /sitemap.xml
 Allow: /index.html
 Allow: /careers/
+Allow: /builders/
 Allow: /privacy.html
 Allow: /privacy-ar.html
 Allow: /terms.html
