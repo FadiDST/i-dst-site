@@ -2697,5 +2697,5 @@ function eq(){var ps=[].slice.call(document.querySelectorAll('.ox .oxp'));if(!ps
 function later(){clearTimeout(t);t=setTimeout(eq,120)}
 eq();addEventListener('load',eq);addEventListener('resize',later);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eq);
 var ox=document.querySelector('.ox');if(ox)new MutationObserver(later).observe(ox,{childList:true,characterData:true,subtree:true})})();</script>
-</body>
+<script src="/assets/tap.js" defer></script></body>
 </html>
