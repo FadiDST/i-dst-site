@@ -2082,7 +2082,11 @@ function fire(tg,fr){var sp=SP[cur],c=C0[cur],k=size/128,px=x,py=y;if(sp.k==='fl
  var mk=MKS[cur];if(mk)timers.push(setTimeout(function(){mark(mk[0],px+(mk[2]-c.hx)*k,py+(mk[3]-c.hy)*k,mk[4],mk[5],mk[6])},mk[1]));
  if(cur==='tape')tapeClick(px,py);if(cur==='caliper')caliperClick(tg,fr)}
 addEventListener('pointermove',function(e){if(!act||e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;var t=e.target;vis(!(t&&t.closest&&t.closest('input,textarea,[contenteditable="true"]')));near(t&&t.closest&&t.closest('.btn-primary,.callbtn,.px-next,.mmtop,.wabtn,#pvCall,#pvWaTop,#playBtn'));place()},{passive:true,capture:true});
-addEventListener('pointerdown',function(e){if(!act||(e.pointerType==='mouse'&&e.button!==0))return;var tch=e.pointerType!=='mouse';if(tch){var tt0=e.target;if(tt0&&tt0.closest&&tt0.closest('input,textarea,select,[contenteditable="true"],#curMenu,#curBtn'))return}x=e.clientX;y=e.clientY;place();if(tch){vis(true);clearTimeout(window.__idstTapT);window.__idstTapT=setTimeout(function(){vis(false)},900)}var b=e.target&&e.target.closest&&e.target.closest('[data-sty]');if(b)setSty(b.dataset.sty);fire(e.target,null)},{capture:true});
+var tDn=null;
+function hit(e){x=e.clientX;y=e.clientY;place();var b=e.target&&e.target.closest&&e.target.closest('[data-sty]');if(b)setSty(b.dataset.sty);fire(e.target,null)}
+addEventListener('pointerdown',function(e){if(!act||(e.pointerType==='mouse'&&e.button!==0))return;if(e.pointerType==='mouse'){hit(e);return}var tt0=e.target;if(tt0&&tt0.closest&&tt0.closest('input,textarea,select,[contenteditable="true"],#curMenu,#curBtn'))return;tDn={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),sy:scrollY}},{capture:true,passive:true});
+addEventListener('pointerup',function(e){if(!act||!tDn||e.pointerId!==tDn.id)return;var d=tDn;tDn=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10||Math.abs(scrollY-d.sy)>4||Date.now()-d.t>600)return;vis(true);clearTimeout(window.__idstTapT);window.__idstTapT=setTimeout(function(){vis(false)},900);hit(e)},{capture:true,passive:true});
+addEventListener('pointercancel',function(){tDn=null},{capture:true,passive:true});
 document.addEventListener('mouseout',function(e){if(!e.relatedTarget)vis(false)});
 addEventListener('blur',function(){vis(false)});
 document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.cm-sty [data-sty]');if(b)setSty(b.dataset.sty)},true);
