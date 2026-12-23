@@ -1,7 +1,7 @@
 /* The words and the switches Fadi put on the page in nolo. The page is complete without this; when he changes a word, it comes in here. Words go in as text, never as code */
 (function(){
 if(parent!==window)return;var D=document,U='https://firestore.googleapis.com/v1/projects/i-dock-60b8b/databases/(default)/documents/pub/live',O={},ON={};
-var esc=function(t){var e=D.createElement('i');e.textContent=String(t).replace(/'/g,'’');return e.innerHTML.replace(/\|/g,' <br>').replace(/\*([^*]+)\*/g,'<em>$1</em>')};
+var esc=function(t){var e=D.createElement('i');e.textContent=String(t).replace(/'/g,'’');return e.innerHTML.replace(/\|/g,' <br>').replace(/i-DST(?!\w)/g,'<span class="nb">i-DST</span>').replace(/\*([^*]+)\*/g,'<em>$1</em>')};
 function ap(d){if(!d||typeof d!=='object')return;var w=d.w||{},s=d.s||{};
  D.querySelectorAll('[data-c]').forEach(function(e){var k=e.dataset.c,v=w[k];if(typeof v==='string'){if(O[k]===undefined)O[k]=e.innerHTML;var h=esc(v);if(e.innerHTML!==h)e.innerHTML=h}else if(O[k]!==undefined)e.innerHTML=O[k]});
  Object.keys(s).forEach(function(n){if(s[n]===true){var z=D.querySelector('style[data-off="'+n.replace(/[^a-z0-9]/g,'')+'"]');if(z)z.remove()}});

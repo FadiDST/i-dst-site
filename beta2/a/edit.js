@@ -1,7 +1,7 @@
 /* Changing words and switches with the page in front of you. Only our own console can talk to this page: it has to prove its address first. Nothing here saves or sends anything */
 (function(){
 if(parent===window)return;var OK=['a55b3e7097c3f53b39686ee13f76b219501a3b986bf954ce208763436ff2216f'],P='',D=document,B='/beta2/',W={},S={},O={},mode='edit';
-var fmt=function(t){var e=D.createElement('i');e.textContent=String(t).replace(/'/g,'’');return e.innerHTML.replace(/\|/g,' <br>').replace(/\*([^*]+)\*/g,'<em>$1</em>')};
+var fmt=function(t){var e=D.createElement('i');e.textContent=String(t).replace(/'/g,'’');return e.innerHTML.replace(/\|/g,' <br>').replace(/i-DST(?!\w)/g,'<span class="nb">i-DST</span>').replace(/\*([^*]+)\*/g,'<em>$1</em>')};
 var hex=function(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')})};
 var tell=function(m){m.hv='site';if(P)parent.postMessage(m,P)};
 var st=D.createElement('style');st.textContent='html.ed [data-c]{cursor:text!important}html.ed [data-c]:hover{outline:2px dashed #E9925A;outline-offset:3px;border-radius:4px}[data-c].edn{outline:3px solid #E9925A!important;outline-offset:4px;border-radius:4px}[data-s].off2{display:none!important}';D.head.appendChild(st);
