@@ -698,8 +698,56 @@ html.dense .warow{margin-top:.1rem!important}
 html.dense .warow .wl{padding:.5rem 1rem!important}
 html.dense .fine{line-height:1.3}
 </style>
-<style>body.emb{background:transparent!important}</style></head>
-<body class="ex">
+<style>body.emb{background:transparent!important}</style><style id="v3">/* the booking box in the hero: the same box, the same functions, a tighter and calmer face */
+body.v3{font-size:15px;--surface-2:#F0F4F6;--line:#DDE6EA;--ink:#0F2A35;--muted:#5B7682;--brand:#1F5C74}
+body.v3 .card{padding:0!important;gap:10px!important}
+body.v3 .card form{display:grid;gap:10px}
+body.v3 .hd{display:block;margin:0 0 2px;padding:0}
+body.v3 .hd h1{font-size:25px!important;line-height:1.15;letter-spacing:-.028em;font-weight:700;margin:0!important}
+body.v3 .hd .sub{display:none}
+body.v3 .strip{display:flex!important;align-items:center;justify-content:space-between;gap:10px!important;border:0!important;padding:0 0 4px!important;margin:0!important;grid-template-columns:none!important}
+body.v3 .strip .sdiv{display:none}
+body.v3 .strip .who{gap:10px;flex:none;padding:0!important;border:0!important}
+body.v3 .strip .who .av,body.v3 .strip .who .av>svg{width:40px!important;height:40px!important}
+body.v3 .strip .who .wt{border:0!important;padding:0!important}
+body.v3 .strip #stc{display:grid!important;justify-items:end!important;text-align:end!important;padding:0!important;border:0!important;gap:0!important;flex:1;max-width:none}
+body.v3 .strip #stc>*{font-size:13px!important;line-height:1.45!important}
+body.v3 .row2{gap:10px!important}
+body.v3 .fld{gap:0!important}
+body.v3 .fld>label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);min-height:0!important}
+body.v3 .fld input:not([type=checkbox]),body.v3 .fld select,body.v3 .csel{height:48px!important;min-height:48px!important;padding:0 14px!important;border-radius:10px!important;font-size:15.5px!important;background:var(--surface-2)!important;border:1.5px solid transparent!important;transition:border-color .15s,background .15s}
+body.v3 .fld input:not([type=checkbox]):hover,body.v3 .csel:hover{background:#E8EFF2!important}
+body.v3 .fld input:not([type=checkbox]):focus,body.v3 .csel:focus-visible,body.v3 .csel[aria-expanded=true]{border-color:#1F5C74!important;background:#fff!important;outline:0}
+body.v3 .phead{min-height:48px!important;padding:0 2px}
+body.v3 .phead .lbl{position:static!important;font-size:14px!important;color:var(--ink)!important}
+body.v3 .phead .wa{font-size:13px!important}
+body.v3 .acts{gap:10px!important;margin-top:2px}
+body.v3 .acts .go{min-height:60px!important;border-radius:12px!important}
+body.v3 #bnow{background:#E9925A!important;color:#0F2A35!important;box-shadow:none!important}
+body.v3 #bnow:hover{background:#F09F69!important}
+body.v3 #bnow *{color:#0F2A35!important;text-shadow:none!important;stroke:currentColor}
+body.v3 #bsch{color:#1F5C74!important;box-shadow:inset 0 0 0 1.5px #B9CDD5!important;background:#fff!important}
+body.v3 #bsch:hover{box-shadow:inset 0 0 0 1.5px #1F5C74!important}
+body.v3 .warow{margin:0!important;grid-template-columns:1fr!important}
+body.v3 .warow .wl{border:0!important;box-shadow:none!important;background:none!important;padding:4px 0!important;min-height:30px!important;font-size:14.5px!important;font-weight:600!important}
+body.v3 .fine{font-size:11.5px!important;line-height:1.4!important;color:#6B838D!important}
+body.v3 .speak{display:none!important}
+@media(max-width:380px){body.v3 .row2{gap:8px!important}body.v3 .fld input:not([type=checkbox]),body.v3 .csel{padding:0 11px!important;font-size:15px!important}}
+body.v3 .hfld .csel.ph>span:first-child{font-size:0!important}
+body.v3 .hfld .csel.ph>span:first-child::before{content:"What can we help with?";font-size:15.5px;color:var(--muted)}
+@media(min-width:290px){body.v3 .row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+@media(max-width:440px){body.v3 .phead{gap:4px!important}body.v3 .phead .lbl{font-size:13px!important;gap:4px}body.v3 .phead .wa{font-size:12px!important;gap:5px!important}}
+/* after hours: the button that works is the orange one, and nothing is red */
+body.v3 .acts:has(#bnow:disabled) #bsch{order:-1;background:#E9925A!important;color:#0F2A35!important;box-shadow:none!important;border-color:transparent!important}
+body.v3 .acts:has(#bnow:disabled) #bsch:hover{background:#F09F69!important}
+body.v3 #bnow:disabled{background:#F0F4F6!important;color:#8198A3!important;box-shadow:none!important;opacity:1!important}body.v3 #bnow:disabled *{color:#8198A3!important}
+body.v3 .nownote{font-size:13px!important;line-height:1.4!important;margin:0!important;padding:0!important;background:none!important;border:0!important;color:#5B7682!important;display:block!important}body.v3 .nownote[hidden]{display:none!important}body.v3 .nownote>i{display:none!important}
+body.v3 .strip .who:has(.away.show) .stl,body.v3 .strip .who:has(.away.show) .stl *{color:#0F2A35!important}body.v3 .strip .who:has(.away.show) .sd{background:#E9925A!important}
+@media(max-width:400px){body.v3 .phead .lbl{font-size:12.5px!important}body.v3 .phead .wa{font-size:11.5px!important;letter-spacing:-.01em;gap:4px!important}}
+@media(max-width:345px){body.v3 .hd h1{font-size:23px!important}body.v3 .strip{gap:6px!important}body.v3 .strip .who{gap:8px}body.v3 .strip #stc>*{font-size:12px!important}body.v3 .strip #stc svg:first-child{display:none}body.v3 .strip .who .stl{font-size:14px!important}body.v3 .strip .who .lng{font-size:12.5px!important}
+html body.v3 .strip #stc .ln2 #hrsTxt,html body.v3 .strip #stc .ln2 #tzBtn{font-size:12px!important}body.v3 .fld{min-width:0!important}body.v3 .phead{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:center!important;row-gap:3px!important;min-width:0!important}body.v3 .phead .lbl{font-size:13px!important}body.v3 .phead .wa{font-size:12.5px!important;margin:0!important}body.v3 .fld input:not([type=checkbox]),body.v3 .csel{font-size:14.5px!important;padding:0 10px!important}}
+</style></head>
+<body class="ex"><script id="v3s">if(/[?&]v=3/.test(location.search))document.body.classList.add("v3")</script>
 <header><div class="bar">
  <a class="logo" href="https://i-dst.com" aria-label="Intelligent Distribution"><idst-logo></idst-logo></a>
  <div class="seg" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false" lang="ar">عربي</button></div>
