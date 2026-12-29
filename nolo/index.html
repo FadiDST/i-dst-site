@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>nolo</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0E2A35">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"><link rel="stylesheet" href="/fonts/fonts.css">
+<style id="sh0">
+html,body{margin:0;min-height:100%;background:#0E2A35;color:#fff;font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#sh{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:28px 20px;box-sizing:border-box;position:relative;overflow:hidden}
+#sh canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sh .c{position:relative;width:min(420px,100%);text-align:center}
+#sh .lo0 svg{width:236px;height:auto;display:block;margin:0 auto 8px}
+#sh h1{font-size:27px;line-height:1.2;font-weight:700;margin:26px 0 8px;letter-spacing:-.01em;text-wrap:balance}
+#sh p{font-size:16px;line-height:1.5;color:#C8DAE0;margin:0 0 22px;text-wrap:balance}
+#sh label{display:block;text-align:left;font-size:14px;font-weight:600;color:#C8DAE0;margin:0 0 7px}
+#sh input{width:100%;box-sizing:border-box;font:inherit;font-size:18px;color:#12313C;background:#fff;border:0;border-radius:12px;padding:15px 16px;margin:0 0 12px;outline:0}
+#sh input:focus{box-shadow:0 0 0 3px #E9925A}
+#sh button{font:inherit;cursor:pointer;border:0}
+#sh .b{width:100%;font-size:17px;font-weight:700;border-radius:12px;padding:15px 18px;background:#E9925A;color:#12313C;min-height:52px}
+#sh .b:hover{background:#F0A26F}#sh .b[disabled]{opacity:.6;cursor:default}
+#sh .g{background:transparent;color:#fff;border:1.5px solid #4C6E7B;font-weight:600;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px}
+#sh .g:hover{background:#173A47}
+#sh .l{background:none;color:#C8DAE0;text-decoration:underline;text-underline-offset:3px;font-size:15px;padding:12px 8px;margin-top:6px}
+#sh .e{color:#FFC9A8;font-size:15px;margin:-2px 0 12px;text-align:left}
+#sh b{color:#fff;font-weight:700}
+#sh button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#sh .w{width:210px;height:4px;border-radius:4px;background:#24505F;margin:26px auto 0;overflow:hidden}#sh .w i{display:block;height:100%;width:0;background:#E9925A;border-radius:4px;transition:width .5s}
+@media(max-height:560px){#sh h1{margin-top:14px;font-size:23px}#sh .lo0 svg{width:180px}}
+</style>
+<script src="https://i-dock-60b8b.web.app/__/firebase/10.14.1/firebase-app-compat.js"></script>
+<script src="https://i-dock-60b8b.web.app/__/firebase/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://i-dock-60b8b.web.app/__/firebase/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://i-dock-60b8b.web.app/__/firebase/init.js"></script>
+</head><body>
+<main id="sh"><canvas aria-hidden="true"></canvas><div class="c"><div class="lo0"><svg  viewBox="11 12 322 68" role="img" aria-label="nolo"><circle cx="17.0" cy="48.2" r="5.60" opacity="1.00" fill="#E9925A"/><circle cx="29.6" cy="48.2" r="5.50" opacity="0.95" fill="#E9925A"/><circle cx="42.2" cy="48.2" r="5.40" opacity="0.91" fill="#E9925A"/><circle cx="54.8" cy="48.2" r="5.30" opacity="0.86" fill="#E9925A"/><circle cx="67.4" cy="48.2" r="5.20" opacity="0.82" fill="#E9925A"/><circle cx="80.0" cy="48.2" r="5.10" opacity="0.78" fill="#E9925A"/><circle cx="92.6" cy="48.2" r="5.00" opacity="0.73" fill="#E9925A"/><circle cx="105.2" cy="48.2" r="4.90" opacity="0.69" fill="#E9925A"/><circle cx="117.8" cy="48.2" r="4.80" opacity="0.64" fill="#E9925A"/><circle cx="130.4" cy="48.2" r="4.70" opacity="0.59" fill="#E9925A"/><circle cx="143.0" cy="48.2" r="4.60" opacity="0.55" fill="#E9925A"/><circle cx="155.6" cy="48.2" r="4.50" opacity="0.51" fill="#E9925A"/><circle cx="168.2" cy="48.2" r="4.40" opacity="0.46" fill="#E9925A"/><circle cx="180.8" cy="48.2" r="4.30" opacity="0.42" fill="#E9925A"/><circle cx="193.4" cy="48.2" r="4.20" opacity="0.37" fill="#E9925A"/><path fill="#fff" d="M219 64.8Q216.93 64.8 215.84 63.68Q214.75 62.56 214.75 60.49V40.61Q214.75 38.54 215.84 37.45Q216.93 36.36 218.89 36.36Q220.91 36.36 221.97 37.45Q223.04 38.54 223.04 40.61V43.8L222.42 41.96Q223.71 39.21 226.26 37.73Q228.8 36.24 232.05 36.24Q235.36 36.24 237.48 37.5Q239.61 38.76 240.68 41.31Q241.74 43.86 241.74 47.78V60.49Q241.74 62.56 240.65 63.68Q239.56 64.8 237.48 64.8Q235.47 64.8 234.38 63.68Q233.28 62.56 233.28 60.49V48.17Q233.28 45.32 232.25 44.06Q231.21 42.8 229.08 42.8Q226.4 42.8 224.8 44.48Q223.2 46.16 223.2 48.96V60.49Q223.2 64.8 219 64.8ZM261.28 64.92Q256.86 64.92 253.58 63.18Q250.31 61.44 248.52 58.2Q246.72 54.95 246.72 50.52Q246.72 47.22 247.73 44.59Q248.74 41.96 250.67 40.08Q252.6 38.2 255.29 37.22Q257.98 36.24 261.28 36.24Q265.71 36.24 268.98 37.98Q272.26 39.72 274.08 42.91Q275.9 46.1 275.9 50.52Q275.9 53.88 274.86 56.52Q273.83 59.15 271.92 61.05Q270.02 62.96 267.3 63.94Q264.59 64.92 261.28 64.92ZM261.28 58.59Q263.13 58.59 264.48 57.69Q265.82 56.8 266.6 55.03Q267.39 53.27 267.39 50.52Q267.39 46.44 265.71 44.5Q264.03 42.57 261.28 42.57Q259.49 42.57 258.12 43.41Q256.75 44.25 255.99 46.02Q255.24 47.78 255.24 50.52Q255.24 54.61 256.92 56.6Q258.6 58.59 261.28 58.59ZM290.96 64.92Q285.98 64.92 283.52 62.14Q281.05 59.37 281.05 53.88V28.63Q281.05 26.5 282.14 25.41Q283.24 24.32 285.31 24.32Q287.32 24.32 288.42 25.41Q289.51 26.5 289.51 28.63V53.55Q289.51 55.84 290.49 56.94Q291.47 58.03 293.09 58.03Q293.54 58.03 293.93 57.97Q294.32 57.92 294.77 57.92Q295.67 57.8 296.03 58.45Q296.4 59.09 296.4 61Q296.4 62.68 295.72 63.54Q295.05 64.41 293.65 64.69Q293.09 64.75 292.36 64.83Q291.64 64.92 290.96 64.92ZM312.92 64.92Q308.49 64.92 305.22 63.18Q301.94 61.44 300.15 58.2Q298.36 54.95 298.36 50.52Q298.36 47.22 299.36 44.59Q300.37 41.96 302.3 40.08Q304.24 38.2 306.92 37.22Q309.61 36.24 312.92 36.24Q317.34 36.24 320.62 37.98Q323.89 39.72 325.71 42.91Q327.53 46.1 327.53 50.52Q327.53 53.88 326.5 56.52Q325.46 59.15 323.56 61.05Q321.65 62.96 318.94 63.94Q316.22 64.92 312.92 64.92ZM312.92 58.59Q314.76 58.59 316.11 57.69Q317.45 56.8 318.24 55.03Q319.02 53.27 319.02 50.52Q319.02 46.44 317.34 44.5Q315.66 42.57 312.92 42.57Q311.12 42.57 309.75 43.41Q308.38 44.25 307.62 46.02Q306.87 47.78 306.87 50.52Q306.87 54.61 308.55 56.6Q310.23 58.59 312.92 58.59Z"/></svg></div><div id="in"></div></div></main>
+<noscript><p style="padding:40px;text-align:center">nolo needs JavaScript. Please switch it on.</p></noscript>
+<script>
+/* The door. It holds no word about any company: only after the sign-in does the server decide what this person receives. */
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); }, box = $('#in'), HERE = location.origin + location.pathname, A = null, fs = null, dead = false, busy = false;
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var mem = function (k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } return ''; };
+  /* calm dots, the ones of our logo */
+  (function () { var cv = $('#sh canvas'), g = cv.getContext('2d'), k = Math.min(devicePixelRatio || 1, 2), W, H, D = [], t0 = performance.now(), i, still = matchMedia('(prefers-reduced-motion: reduce)').matches; function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0); } size(); addEventListener('resize', size); for (i = 0; i < 130; i++) D.push({ a: Math.random() * 6.283, r: .35 + Math.random() * .9, z: .3 + Math.random() * .9, s: .01 + Math.random() * .03, o: Math.random() < .6 }); (function fr(n) { if (dead) return removeEventListener('resize', size); var t = still ? 9 : ((n || t0) - t0) / 1000; g.clearRect(0, 0, W, H); D.forEach(function (d, j) { var a = d.a + t * d.s; g.globalAlpha = Math.min(1, t / 1.4 + (still ? 1 : 0)) * (.08 + d.z * .3) * (.75 + .25 * Math.sin(t + j)); g.fillStyle = d.o ? '#E9925A' : '#8FC3D3'; g.beginPath(); g.arc(W / 2 + Math.cos(a) * d.r * W * .62, H / 2 + Math.sin(a) * d.r * H * .72, .8 + d.z * 1.9, 0, 6.283); g.fill(); }); if (!still) requestAnimationFrame(fr); })(); })();
+  function show(h, f) { box.innerHTML = h; var i = box.querySelector('input'); if (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') f && f(); }); if (innerWidth > 760) i.focus(); } }
+  function on(s, f) { var b = box.querySelector(s); if (b) b.onclick = f; }
+  function wait(t, p) { box.innerHTML = '<h1>' + t + '</h1><div class="w"><i></i></div>'; requestAnimationFrame(function () { requestAnimationFrame(function () { step(p || 20); }); }); }
+  function step(p) { var i = box.querySelector('.w i'); if (i) i.style.width = p + '%'; }
+  var okMail = function (m) { return /^[^@\s]+@[^@\s]+\.[^@\s.]+$/.test(m); };
+  /* 1 which email */
+  function ask(err, m) {
+    show('<h1>One place for you, your machines and us</h1><p>By invitation only. Type your work email, and we send you a key.</p><label for="m">Your work email</label><input id="m" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="name@company.com" value="' + esc(m || mem('nolo-mail')) + '">' + (err ? '<div class="e" role="alert">' + esc(err) + '</div>' : '') + '<button class="b" id="go">Send me my key</button><button class="b g" id="gg"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M20.500 12H12.500M20.500 12a8.500 8.500 0 1 1-2.600-6.100"/></svg>Continue with Google</button>', send);
+    on('#go', send); on('#gg', goog);
+  }
+  function send() {
+    var m = $('#m').value.trim().toLowerCase(), b = $('#go'); if (!okMail(m)) return ask('Please write your email, like name@company.com.', m); if (busy) return; busy = true; b.disabled = true; b.textContent = 'One moment'; mem('nolo-mail', m);
+    A.sendSignInLinkToEmail(m, { url: HERE, handleCodeInApp: true }).then(function () { busy = false; sent(m); }, function (e) { busy = false; console.warn(e.code || e); ask(e.code === 'auth/too-many-requests' || e.code === 'auth/quota-exceeded' ? 'Too many keys for today. Please talk to us.' : e.code === 'auth/invalid-email' ? 'This email does not look right.' : 'The key did not leave. Check your internet and try again.', m); });
+  }
+  function sent(m) { show('<h1>Look into your inbox</h1><p>We sent a key to <b>' + esc(m) + '</b>.<br>Press the link in it, and you are in. It works once, for one hour.</p><button class="b g" id="re" disabled>Send it again</button><button class="l" id="ot">Another email</button><p style="font-size:14px;margin-top:14px">Nothing there? It may lie in the spam folder.</p>'); on('#ot', function () { ask('', ''); }); on('#re', function () { ask('', m); }); setTimeout(function () { var r = $('#re'); if (r) r.disabled = false; }, 30000); }
+  function goog() { var p = new firebase.auth.GoogleAuthProvider(); if (p.setCustomParameters) p.setCustomParameters({ prompt: 'select_account' }); A.signInWithPopup(p).catch(function (e) { if (/popup-closed|cancelled/.test(e.code || '')) return; console.warn(e.code || e); ask('Google did not let you in. Ask for a key by email.', $('#m') ? $('#m').value : ''); }); }
+  /* 2 back with the key from the email */
+  function back() {
+    var m = mem('nolo-mail'), go = function (x) { wait('Your key fits', 15); A.signInWithEmailLink(x, location.href).then(function () { history.replaceState({}, '', HERE); }, function (e) { history.replaceState({}, '', HERE); console.warn(e.code || e); ask(e.code === 'auth/invalid-email' ? 'This key belongs to another email.' : 'This key was used already, or it is older than one hour. Take a new one.', x); }); };
+    if (m) return go(m); show('<h1>Which email got this key?</h1><p>You opened the key on another device. Type the email once more.</p><label for="m">Your work email</label><input id="m" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="name@company.com"><button class="b" id="go">Open the door</button>', f); on('#go', f); function f() { var x = $('#m').value.trim().toLowerCase(); if (!okMail(x)) return $('#m').focus(); mem('nolo-mail', x); go(x); }
+  }
+  function no(t, p, m) { show('<h1>' + t + '</h1><p>' + p + '</p><a class="b" style="display:block;box-sizing:border-box;text-decoration:none" href="https://i-dst.com">Talk to us</a><button class="l" id="ot">Another email</button>'); on('#ot', function () { A.signOut().then(function () { mem('nolo-mail', null); ask('', ''); }); }); }
+  /* 3 inside: the server decides what comes */
+  function unz(z) { var b = atob(z), n = b.length, u = new Uint8Array(n); while (n--) u[n] = b.charCodeAt(n); if (window.DecompressionStream) return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); return new Promise(function (ok, bad) { var s = document.createElement('script'); s.src = 'https://i-dock-60b8b.web.app/lib/gunzip.js'; s.onload = function () { try { ok(new TextDecoder().decode(fflate.gunzipSync(u))); } catch (e) { bad(e); } }; s.onerror = bad; document.head.appendChild(s); }); }
+  function enter(u) {
+    var m = (u.email || '').toLowerCase(), K, G, get = function (c, i) { return fs.collection(c).doc(i).get().then(function (d) { return d.exists ? d.data() : null; }); }; wait('One moment', 30);
+    get('px_key', m).then(function (k) {
+      if (!k) throw { t: 'We do not know this email', p: 'You signed in as <b>' + esc(m) + '</b>. nolo opens by invitation only. If somebody at your company is in already, they can ask for you.' }; if (k.st === 'off') throw { t: 'This key does not open the door any more', p: 'Please ask your manager, or talk to us.' }; K = k; return get('px_org', k.org);
+    }).then(function (o) { if (!o || o.door !== true) throw { t: 'The door is closed for now', p: 'Please talk to us. We open it again together.' }; G = o; step(45); return Promise.all([get('app', 'nolo_' + K.side), K.st === 'in' ? get('px_flag', 'open3') : null]); }).then(function (r) {
+      step(62); var L = K.st === 'in' ? [].concat(G.cat || [], G.own3 || [], r[1] && r[1].L || []).filter(function (n, i, a) { return n && a.indexOf(n) === i; }) : [], done = 0;
+      return Promise.all([unz(r[0].z)].concat(L.map(function (n) { return get('px_mdl', String(n)).then(function (d) { return d ? unz(d.c).then(function (c) { done++; step(62 + 30 * done / L.length); return [n, { r: JSON.parse(d.r), c: c, p: d.p, s: d.s }]; }) : null; }, function () { return null; }); })));
+    }).then(function (r) {
+      var B = JSON.parse(r[0]), M = {}, s; r.slice(1).forEach(function (x) { if (x) M[x[0]] = x[1]; }); step(97); window.MDL = M; window.UNZ9 = unz;
+      window.NLV = { side: K.side, per: K.per, org: K.org, role: K.role, st: K.st, mail: m, fs: fs, F: firebase.firestore, img: 'img/', lib: 'lib/', core3: function () { return get('app', 'nolo_3').then(function (d) { return unz(d.z); }); }, out: function () { A.signOut().then(function () { location.replace(HERE); }); }, again: function (now) { if (now) return location.reload(); get('px_key', m).then(function (k) { if (!k || k.st !== K.st || k.role !== K.role) return location.reload(); return get('px_org', K.org).then(function (o) { if (!o || o.door !== true) location.reload(); }); }, function () { location.reload(); }); }, up: function () { dead = true; var x = $('#sh'); x.style.transition = 'opacity .45s'; x.style.opacity = 0; setTimeout(function () { x.remove(); var q = $('#sh0'); if (q) q.remove(); }, 480); } };
+      s = document.createElement('style'); s.textContent = B.css + '#sh{position:fixed;inset:0;z-index:99999;background:#0E2A35}'; document.head.insertBefore(s, $('#sh0')); s = document.createElement('div'); s.innerHTML = B.html; while (s.firstChild) document.body.appendChild(s.firstChild); s = document.createElement('script'); s.textContent = B.js; document.body.appendChild(s);
+    }).catch(function (e) { if (e && e.t) return no(e.t, e.p, m); console.warn('nolo', e && (e.code || e.message) || e); show('<h1>nolo did not open</h1><p>Your things are safe. Check your internet, then try again.</p><button class="b" id="go">Try again</button><button class="l" id="ot">Another email</button>'); on('#go', function () { enter(u); }); on('#ot', function () { A.signOut(); }); });
+  }
+  if (!window.firebase || !firebase.auth) { box.innerHTML = '<h1>nolo did not open</h1><p>Something on this network blocks Google. Try another network, or talk to us.</p>'; return; }
+  A = firebase.auth(); fs = firebase.firestore(); var first = true, link = A.isSignInWithEmailLink(location.href); if (link) back(); else wait('One moment', 12);
+  A.onAuthStateChanged(function (u) { if (u) { first = false; if (link && /mode=signIn/.test(location.search)) history.replaceState({}, '', HERE); return enter(u); } if (link && first) { first = false; return; } first = false; if (!link) ask('', ''); });
+})();
+</script>
+</body></html>
