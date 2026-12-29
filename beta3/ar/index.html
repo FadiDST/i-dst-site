@@ -751,7 +751,7 @@ function near(i){for(var d=0;d<240;d++){if(IM[i-d])return IM[i-d];if(IM[i+d])ret
 /* THE LAST SCENE PLAYS. When the film has reached its last picture, a short film takes over: the same picture, the whole line running, 12 seconds, again and again.
    It starts on exactly the last picture of the film, so nobody sees the change. It loads one part before you get there and stops when you leave.
    Reduced motion, data saver, a phone that says no: the picture stands still, as before */
-var lp=null,lpk='',lpGo=false,lpNew=false,lpOut=0,lpNo=0,lpV=0,lpT=-1,lpW=false,lpX=false;
+var lp=null,lpk='',lpGo=false,lpNew=false,lpOut=0,lpNo=0,lpV=0,lpT=-1,lpW=false,lpX=true;
 function lpName(){return'film/'+(lpX&&KP==='x'&&lpk!=='b'?'x':K9)+'l'+lpk+'.mp4'}
 /* may the running picture be drawn now? Only when it plays, has a picture, and is not on its way back to the start */
 function lpOK(){return lpGo&&!!lp&&!lpW&&!lp.paused&&!lp.seeking&&lp.readyState>=2&&lpSeen()}
@@ -821,6 +821,8 @@ D.addEventListener('click',function(e){var t=e.target.closest('[data-open],[data
 else if(t.dataset.box){var f=Q('#hv iframe');f.src='/beta2/go/box/?embed=1&v=3&src=beta3&theme=dark&cmp='+t.dataset.box+(ar?'&lang=ar':'&lang=en')+(cc!=='XX'?'&cc='+cc:'');open('hv',t)}
 else if(t.dataset.go)window.__go(+t.dataset.go);else if(t.classList.contains('x9')||e.target===t)close()});
 addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+/* Escape also closes when the keyboard stands inside the form of the box */
+(function(){var f=Q('#hv iframe');if(f)f.addEventListener('load',function(){try{f.contentWindow.addEventListener('keydown',function(e){if(e.key==='Escape'&&!e.defaultPrevented)close()})}catch(e){}})})();
 /* the other language opens at the same place and on the same side, not at the top again */
 var la=Q('.la');if(la)la.addEventListener('click',function(){var t=Q('.track');if(!t)return;var y=(-t.getBoundingClientRect().top)/innerHeight*100,s=D.body.dataset.s||'c';if(y>1||s!=='c')la.href=la.getAttribute('href').split('#')[0]+'#y='+Math.max(0,y).toFixed(1)+'&s='+s});
 (function(){var m=/#y=([\d.]+)&s=([cb])/.exec(location.hash),n=0;if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}(function go(){var t=Q('.track');if(!t||!t.offsetHeight||D.documentElement.classList.contains('lk')){if(n++<200)setTimeout(go,150);return}if(m[2]==='b'){var b=Q('.seg button[data-s=b]');if(b)b.click()}if(+m[1]>1){var y=t.getBoundingClientRect().top+scrollY+m[1]/100*innerHeight;try{scrollTo({top:y,behavior:'instant'})}catch(e){scrollTo(0,y)}}})()})();
